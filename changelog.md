@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.7.3
+
+### Changed
+- Improved contrast, touch targets and keyboard navigation across the three WebUI themes.
+- Reduced repeated telemetry updates and deferred offscreen rendering for long app and log lists.
+- Kept log and app lists readable in landscape and split screen.
+
+### Fixed
+- Restored the last WebUI theme when Companion opens and aligned the WebView with the keyboard.
+- Added layout fallbacks for older WebViews and kept dialogs within the safe area.
+- Refreshed the guard test timestamps before checking the live state.
+
+### Removed
+- Six unused English and Vietnamese translation keys.
+
 ## v2.7.2
 
 ### Changed

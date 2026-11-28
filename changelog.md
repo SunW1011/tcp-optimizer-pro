@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.7.2
+
+### Changed
+- Companion Back returns to Home after dismissing any open overlay. The keyboard leaves room for text fields.
+- Settings switches and secondary controls have larger touch targets. Sheets and buttons respect reduced-motion preferences.
+- Compatibility reports read the saved Qdisc choices and accept Wi-Fi drivers without power-save readback.
+
+### Fixed
+- Background Auto releases thermal limits after sustained cooling at both slower sampling intervals and keeps recent readings visible in the WebUI.
+- Foreground app detection checks multiline freezer state and skips more OEM launchers.
+- Optional TCP retry tuning can move up or down within the recorded ROM limit. Restore returns the original value.
+- Expiring IPv6 router advertisements stay untouched when an IPv4 route update fails temporarily.
+- Restore is blocked while an apply is pending, and Bufferbloat rejects invalid HTTP response framing.
+
+### Removed
+- Unused translations and WebUI exports. The Eco filter shows only apps assigned to Eco.
+
 ## v2.7.1
 
 ### Changed

@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.7.6
+
+### Added
+
+- Added sliding indicators for the Settings, network test, log, kernel reference, and donation tabs.
+- Added tap-to-copy for donation details and a brief confirmation on the copy button.
+
+### Changed
+
+- Matched app modes and quick profiles to the Home palette and gave each thermal preset its own selected color.
+- Grouped Settings rows under plain headings and gave backup feedback its own surface.
+
+### Fixed
+
+- Fixed temperature jumps and stale notices during rapid edits and delayed readback.
+- Kept notices visible inside modal dialogs, wrapped diagnostic text, and spaced long Sysctl values.
+- Removed the floating accent above the operating modes and kept bottom sheets opaque in motion.
+- Prevented the log layout from flashing during navigation and kept quick-profile rows steady during settings changes.
+- Labeled the built-in mode on app rows so filtered results explain why they appear.
+
 ## v2.7.5
 
 ### Added

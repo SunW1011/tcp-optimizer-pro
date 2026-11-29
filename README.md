@@ -1,8 +1,8 @@
 <p align="center"><strong>English</strong> | <a href="https://github.com/SunW1011/tcp-optimizer-pro/blob/main/README.vi.md">Tiếng Việt</a></p>
 
-# TCP Optimizer Pro v2.7.4
+# TCP Optimizer Pro v2.7.5
 
-TCP Optimizer Pro is a module for KernelSU, APatch and Magisk for Android ARM64 (API 26 or later, `versionCode=274`). It applies TCP and Qdisc profiles for Wi-Fi and mobile data, then reads back the values the kernel reports. Available algorithms and queue changes depend on the device kernel and network driver.
+TCP Optimizer Pro is a module for KernelSU, APatch and Magisk for Android ARM64 (API 26 or later, `versionCode=275`). It applies TCP and Qdisc profiles for Wi-Fi and mobile data, then reads back the values the kernel reports. Available algorithms and queue changes depend on the device kernel and network driver.
 
 Expiring IPv6 router-advertised routes keep their original lifetime. On cellular, IPv4 probes can use the CLAT interface paired with the active IPv6 route.
 
@@ -10,7 +10,7 @@ Expiring IPv6 router-advertised routes keep their original lifetime. On cellular
 
 Requires Android 8.0 (API 26) or later and System WebView based on Chromium M80 or later for ES2020. The Companion also requires the installed WebView to support both `WEB_MESSAGE_LISTENER` and `DOCUMENT_START_SCRIPT`. Update System WebView if either feature is missing.
 
-Home shows the active connection, both network profiles, four TCP metrics and four temperature readings with small horizontal bars. Open the route summary inside the connection card for IPv4 and IPv6 diagnostics. Use the **Ping**, **Bufferbloat** and **DoT** tabs in **Network tests**. Bufferbloat shows a grade from A+ to D once there is enough sustained load. Use the cancel control to end a running test.
+Home shows the active connection, both network profiles, four TCP metrics and four temperature readings with small horizontal bars. The hardware strip below the profiles shows the device, SoC and Android version. Open the route summary for IPv4 and IPv6 diagnostics. Use the **Ping**, **Bufferbloat** and **DoT** tabs in **Network tests**. Bufferbloat shows a grade from A+ to D once there is enough sustained load. Use the cancel control to end a running test.
 
 In **Settings → Advanced**, the temperature bar shows the battery reading and both protection thresholds. Use the step buttons, presets or the four-column picker to change the base threshold. The picker covers 35.0°C to 50.0°C in 0.5°C steps. Charging raises the threshold by 2°C. In **Settings → Network**, a Driver MQ warning indicates that the driver retains its queue tree. Auto and compatible leaf schedulers are available according to the kernel.
 
@@ -18,7 +18,7 @@ The Apps tab displays the installed app label and icon when the manager provides
 
 ## Install
 
-1. Download `TCP-Optimizer-Pro-v2.7.4-KSU.zip` and `SHA256SUMS` from the [v2.7.4 release](https://github.com/SunW1011/tcp-optimizer-pro/releases/tag/v2.7.4).
+1. Download `TCP-Optimizer-Pro-v2.7.5-KSU.zip` and `SHA256SUMS` from the [v2.7.5 release](https://github.com/SunW1011/tcp-optimizer-pro/releases/tag/v2.7.5).
 2. In the download directory, run `sha256sum --ignore-missing -c SHA256SUMS` and check that the ZIP reports `OK`.
 3. Flash the ZIP in your root manager and reboot. In KernelSU or APatch, **WebUI** opens the manager’s built-in module interface. In Magisk, tap **Action** to launch the Companion. **Action** also launches the Companion in KernelSU and APatch.
 

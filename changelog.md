@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.7.5
+
+- Added distinct colors for all five operating modes, a sliding selection indicator and a short icon animation.
+- Highlighted the active network profile and moved hardware details above the route summary.
+- Fixed the gray status background and hid WebView scrollbars while retaining scrolling.
+
 ## v2.7.4
 
 ### Changed

@@ -1,8 +1,8 @@
 <p align="center"><a href="https://github.com/SunW1011/tcp-optimizer-pro">English</a> | <strong>Tiếng Việt</strong></p>
 
-# TCP Optimizer Pro v2.7.4
+# TCP Optimizer Pro v2.7.5
 
-TCP Optimizer Pro là module dành cho KernelSU, APatch và Magisk cho Android ARM64 (API 26 trở lên, `versionCode=274`). Module áp dụng cấu hình TCP và Qdisc cho Wi-Fi và dữ liệu di động, rồi đọc lại giá trị do kernel báo. Thuật toán có sẵn và khả năng đổi hàng đợi phụ thuộc vào kernel và driver mạng.
+TCP Optimizer Pro là module dành cho KernelSU, APatch và Magisk cho Android ARM64 (API 26 trở lên, `versionCode=275`). Module áp dụng cấu hình TCP và Qdisc cho Wi-Fi và dữ liệu di động, rồi đọc lại giá trị do kernel báo. Thuật toán có sẵn và khả năng đổi hàng đợi phụ thuộc vào kernel và driver mạng.
 
 Tuyến IPv6 do router quảng bá giữ nguyên thời hạn. Trên mạng di động, phép đo IPv4 có thể đi qua giao diện CLAT ghép với tuyến IPv6 đang dùng.
 
@@ -10,7 +10,7 @@ Tuyến IPv6 do router quảng bá giữ nguyên thời hạn. Trên mạng di �
 
 Cần Android 8.0 (API 26) trở lên và System WebView nền Chromium M80 trở lên để hỗ trợ ES2020. Companion còn cần WebView đang cài hỗ trợ cả `WEB_MESSAGE_LISTENER` và `DOCUMENT_START_SCRIPT`. Cập nhật System WebView nếu thiếu một trong hai API.
 
-Trang chủ hiển thị kết nối, hai cấu hình mạng, bốn thông số TCP và bốn thanh nhiệt độ mảnh. Mở dòng tóm tắt trong thẻ kết nối để xem tuyến IPv4, IPv6 và thông tin máy. Trong **Đo kiểm mạng**, chọn **Ping**, **Bufferbloat** hoặc **DoT**. Bufferbloat hiện hạng A+ đến D khi đo đủ tải và có nút hủy trong lúc chạy.
+Trang chủ hiển thị kết nối, hai cấu hình mạng, bốn thông số TCP và bốn thanh nhiệt độ mảnh. Dải dưới hai cấu hình hiển thị tên thiết bị, SoC và phiên bản Android. Mở dòng tóm tắt để xem tuyến IPv4 và IPv6. Trong **Đo kiểm mạng**, chọn **Ping**, **Bufferbloat** hoặc **DoT**. Bufferbloat hiện hạng A+ đến D khi đo đủ tải và có nút hủy trong lúc chạy.
 
 Trong **Cài đặt → Nâng cao**, thanh nhiệt hiển thị nhiệt độ pin và hai ngưỡng bảo vệ. Dùng nút tăng giảm, mốc nhanh hoặc lưới bốn cột để đổi ngưỡng gốc. Lưới có các mốc từ 35.0°C đến 50.0°C, cách nhau 0.5°C. Khi sạc, ngưỡng tăng thêm 2°C. Trong **Cài đặt → Mạng**, cảnh báo **Driver giữ MQ** cho biết driver giữ nguyên cây hàng đợi. Bộ chọn hiển thị **Tự động** và các Qdisc lá tương thích với kernel.
 
@@ -18,7 +18,7 @@ Tab Ứng dụng hiển thị tên và biểu tượng thật khi trình quản 
 
 ## Cài đặt
 
-1. Tải `TCP-Optimizer-Pro-v2.7.4-KSU.zip` và `SHA256SUMS` từ [bản phát hành v2.7.4](https://github.com/SunW1011/tcp-optimizer-pro/releases/tag/v2.7.4).
+1. Tải `TCP-Optimizer-Pro-v2.7.5-KSU.zip` và `SHA256SUMS` từ [bản phát hành v2.7.5](https://github.com/SunW1011/tcp-optimizer-pro/releases/tag/v2.7.5).
 2. Trong thư mục tải xuống, chạy `sha256sum --ignore-missing -c SHA256SUMS` và kiểm tra dòng kết quả của ZIP có ghi `OK`.
 3. Cài ZIP qua trình quản lý root rồi khởi động lại. Trong KernelSU hoặc APatch, nút **WebUI** mở giao diện module trong trình quản lý. Trong Magisk, bấm **Action** để mở Companion. **Action** cũng mở Companion khi dùng KernelSU hoặc APatch.
 

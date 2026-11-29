@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.7.7
+
+### Added
+
+- Added a cached-data warning when an app rescan fails.
+- Added focused control outlines for older WebViews and enabled page zoom.
+
+### Changed
+
+- Moved Reset to Auto beside the Wi-Fi profile heading and outlined the active quick-profile icon.
+- Animated tab indicators and the thermal bar with transforms.
+
+### Fixed
+
+- Preserved the latest thermal limit across Settings navigation and delayed saves.
+- Preserved cold battery readings in tenths of a degree and retried interrupted Bufferbloat downloads without grading them.
+- Blocked Companion installation and launch for disabled modules and modules pending removal. Reported incomplete APK removal separately from network restoration.
+- Updated OTA metadata after the release ZIP is publicly downloadable and prevented an older version code from replacing a newer one.
+- Read the daemon version from its command-line output when the status snapshot is unavailable.
+
 ## v2.7.6
 
 ### Added

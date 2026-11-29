@@ -1,12 +1,14 @@
 <p align="center"><a href="https://github.com/SunW1011/tcp-optimizer-pro">English</a> | <strong>Tiếng Việt</strong></p>
 
-# TCP Optimizer Pro v2.7.3
+# TCP Optimizer Pro v2.7.4
 
-TCP Optimizer Pro là module dành cho KernelSU, APatch và Magisk cho Android ARM64 (API 26 trở lên, `versionCode=273`). Module áp dụng cấu hình TCP và Qdisc cho Wi-Fi và dữ liệu di động, rồi đọc lại giá trị do kernel báo. Thuật toán có sẵn và khả năng đổi hàng đợi phụ thuộc vào kernel và driver mạng.
+TCP Optimizer Pro là module dành cho KernelSU, APatch và Magisk cho Android ARM64 (API 26 trở lên, `versionCode=274`). Module áp dụng cấu hình TCP và Qdisc cho Wi-Fi và dữ liệu di động, rồi đọc lại giá trị do kernel báo. Thuật toán có sẵn và khả năng đổi hàng đợi phụ thuộc vào kernel và driver mạng.
 
 Tuyến IPv6 do router quảng bá giữ nguyên thời hạn. Trên mạng di động, phép đo IPv4 có thể đi qua giao diện CLAT ghép với tuyến IPv6 đang dùng.
 
 ## WebUI
+
+Cần Android 8.0 (API 26) trở lên và System WebView nền Chromium M80 trở lên để hỗ trợ ES2020. Companion còn cần WebView đang cài hỗ trợ cả `WEB_MESSAGE_LISTENER` và `DOCUMENT_START_SCRIPT`. Cập nhật System WebView nếu thiếu một trong hai API.
 
 Trang chủ hiển thị kết nối, hai cấu hình mạng, bốn thông số TCP và bốn thanh nhiệt độ mảnh. Mở dòng tóm tắt trong thẻ kết nối để xem tuyến IPv4, IPv6 và thông tin máy. Trong **Đo kiểm mạng**, chọn **Ping**, **Bufferbloat** hoặc **DoT**. Bufferbloat hiện hạng A+ đến D khi đo đủ tải và có nút hủy trong lúc chạy.
 
@@ -16,7 +18,7 @@ Tab Ứng dụng hiển thị tên và biểu tượng thật khi trình quản 
 
 ## Cài đặt
 
-1. Tải `TCP-Optimizer-Pro-v2.7.3-KSU.zip` và `SHA256SUMS` từ [bản phát hành v2.7.3](https://github.com/SunW1011/tcp-optimizer-pro/releases/tag/v2.7.3).
+1. Tải `TCP-Optimizer-Pro-v2.7.4-KSU.zip` và `SHA256SUMS` từ [bản phát hành v2.7.4](https://github.com/SunW1011/tcp-optimizer-pro/releases/tag/v2.7.4).
 2. Trong thư mục tải xuống, chạy `sha256sum --ignore-missing -c SHA256SUMS` và kiểm tra dòng kết quả của ZIP có ghi `OK`.
 3. Cài ZIP qua trình quản lý root rồi khởi động lại. Trong KernelSU hoặc APatch, nút **WebUI** mở giao diện module trong trình quản lý. Trong Magisk, bấm **Action** để mở Companion. **Action** cũng mở Companion khi dùng KernelSU hoặc APatch.
 
@@ -60,7 +62,8 @@ Trang **Cài đặt** mở ở tab **Mạng**. Tab **Nâng cao** chứa các tù
 
 Trong tab **Hệ thống**, bấm **Xuất cấu hình** để lưu bản sao JSON. **Nhập cấu hình** yêu cầu xác nhận trước khi mở trình chọn tệp Android. Sau khi nhập, xem kết quả ở mục **Xác nhận kernel**.
 
-**Xuất cấu hình** và **Lưu tệp** trong cửa sổ xem báo cáo dùng cùng một hộp thoại. Hộp thoại mở ở `/sdcard/Download` hoặc ở `/sdcard` nếu chưa có thư mục Download. Chạm vào thư mục để mở, **←** để lên thư mục cha hoặc **+** để tạo thư mục. Bấm **×** cạnh tên tệp để xóa tên gợi ý. WebUI hỏi trước khi ghi đè và hiện đường dẫn đầy đủ sau khi lưu.
+- **Root WebUI.** **Xuất cấu hình** và **Lưu tệp** trong cửa sổ xem báo cáo mở trình duyệt thư mục nội bộ tại `/sdcard/Download`, hoặc `/sdcard` nếu chưa có Download. Chạm vào thư mục để mở, **←** để lên thư mục cha hoặc **+** để tạo thư mục. Bấm **×** cạnh tên tệp để xóa tên gợi ý. WebUI hỏi trước khi ghi đè và hiện đường dẫn đầy đủ sau khi lưu.
+- **Companion APK.** Cả hai thao tác mở hộp thoại lưu tệp của Android qua Storage Access Framework (SAF). Chọn vị trí và tên tệp. Companion hiện tên hiển thị của tài liệu sau khi lưu.
 
 Trang **Ứng dụng** hiển thị biểu tượng khi trình quản lý cung cấp ảnh và dùng chữ cái đầu nếu ảnh không tải được. Trong **Hệ thống**, mục **Liên kết & Ủng hộ** có liên kết GitHub, Telegram và mã QR ngân hàng, USDT dùng ngoại tuyến.
 

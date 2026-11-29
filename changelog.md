@@ -1,5 +1,23 @@
 # Changelog
 
+## v2.7.4
+
+### Changed
+
+- Documented the WebView requirements and the two backup and diagnostic save flows.
+- Improved disabled-control contrast and text wrapping on narrow screens.
+
+### Fixed
+
+- Applied the Auto deep-sleep limits on screen-off and AOD transitions before idle.
+- Blocked config writes after disable or removal, kept Private DNS changes and rollback running after a Companion disconnect, and verified uninstall when the APK was already absent.
+- Recovered display monitoring and battery status readers on existing wakeups, and retried identical log messages after a failed write.
+- Recognized additional cellular interfaces, improved older WebView rendering, and retried failed tab loads.
+
+### Removed
+
+- Removed an unused network profile translation key.
+
 ## v2.7.3
 
 ### Changed

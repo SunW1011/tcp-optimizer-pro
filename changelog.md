@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.7.9
+
+### Changed
+
+- Prioritized configuration-driven restore and safe bypass over pending network handover settle windows.
+- Condensed advanced Qdisc descriptions when disabled or in Auto mode, moved Settings toasts to the top edge with in-place updates, and styled Support copy feedback as a status badge.
+- Refined WebUI transitions, press feedback, and sheet/dialog motion to compositor-friendly transforms and opacity.
+
+### Fixed
+
+- Required a hard kill timeout on portable Package Manager invocations to prevent lingering install locks.
+- Allowed Qdisc observation buffers to reach the full declared interface queue limit before returning E2BIG.
+- Preserved CWND guard status during optimistic config updates while showing kernel-managed fallback on the Home tile.
+- Blurred app search input on filter tap, switched the horizontal filter bar edge to a CSS fade mask, and kept browser polling active after mocked page visibility changes.
+
 ## v2.7.8
 
 ### Changed

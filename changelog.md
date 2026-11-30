@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.7.10
+
+### Changed
+
+- Detected Xiaomi `mi_display` Always-On Display via `doze_brightness` when the panel is lit so background Auto stays idle during AOD without getting stuck when the screen turns fully off.
+- Clarified Private DNS apply/restore scope, charging thermal thresholds for scenes versus active leases, and Companion app visibility in the English and Vietnamese READMEs.
+
+### Fixed
+
+- Restored boot-primed kernel state and closed partial descriptors if daemon event-loop initialization fails.
+- Re-discovered late-appearing battery temperature sensors during foreground telemetry and reopened broken battery charging-status descriptors after a 60-second backoff.
+- Added bounded 15-second recovery retries when Netlink subscriptions or all screen watchers fail while preserving 0 Hz idle during normal operation.
+- Preserved route-metric CWND failure status across deduplicated network applies, prevented stale log reads from overwriting newer Logs cache, and avoided labeling overridden `tcp_retries2` values as kernel default.
+- Returned `null` instead of an empty list when Companion package scanning fails so cached Apps data is preserved, stopped asserting `mksh` without shell verification in Companion compatibility reports, and cached the timeout mode before subshell execution during Companion reinstalls.
+
 ## v2.7.9
 
 ### Changed

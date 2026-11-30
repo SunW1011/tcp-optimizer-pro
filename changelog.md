@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.7.8
+
+### Changed
+
+- Restored original network settings immediately when disable or remove markers are created, and kept route changes from applying policy while inactive.
+- Bound Qdisc updates to the selected interface index and verified advanced Qdisc options on driver-managed MQ interfaces.
+- Kept Dual Wi-Fi guard scoped to journal-owned routes without clearing foreign CWND or RWND metrics.
+
+### Fixed
+
+- Restored pending Wi-Fi power-save leases when the interface returns during normal operation.
+- Preserved thermal hysteresis across transient battery read errors, treated valid 0 C readings accurately, and prioritized thermal limits over fixed modes for active leases.
+- Hardened daemon and IPC error-descriptor handling, bounded worker shutdown and boot waits, cleared deleted-link journal slots, and honored pending retries while idle.
+- Fixed CWND cleanup on restart, manual reapply deduplication, and detached Private DNS updates when an RPC is cancelled.
+- Added Companion bridge timeouts and callback limits, handled UDS watch loss, required matching receipts for apply confirmation, stopped offline and pagehide WebUI timers, restored focus outlines on older WebViews, and preserved uninstall state when APK removal fails.
+
 ## v2.7.7
 
 ### Added

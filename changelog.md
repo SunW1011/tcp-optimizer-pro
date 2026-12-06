@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.1.0
+
+- Redesigned the Operating Mode selector into an icon-only SVG bar with a persistent single-line active mode badge on the header (including Auto sub-mode resolution).
+- Redesigned floating GlassDialog popups with a frosted top-right close button, translucent secondary buttons, and an anti-bleed backing layer to eliminate background text show-through across Light, Dark, and AMOLED themes.
+- Added offline SoC commercial name resolution (Snapdragon, Dimensity, Exynos, Tensor, and Kirin) on the Home hardware card while keeping raw hardware identifiers in diagnostic exports.
+- Polished Vietnamese localization across operating modes, hardware/network labels, and A/B loss delta formatting.
+- Improved Tools A/B comparison to automatically reset the baseline when switching probe type, target, or transport, and clarified the default HTTP load server placeholder (`speed.cloudflare.com`).
+
 ## v3.0.0
 
 ### Added

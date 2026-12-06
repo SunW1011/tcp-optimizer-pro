@@ -1,13 +1,50 @@
 # Changelog
 
-## v2.7.10
+## v3.0.0
+
+### Added
+
+- Native Jetpack Compose Companion app over local Unix Domain Socket and 16 KiB-aligned JNI bridge.
+- Missing-module section in Kernel Reference for standard TCP/Qdisc options absent from the device kernel, deduplicating `bbr3`/`bbrv3`.
 
 ### Changed
+
+- Switched all TCP/Qdisc labels to raw lowercase kernel identifiers (`bbr3`, `fq`, `fq_codel`, `cake`), priority-ranked and without duplicate key sublines.
+- Collapsed AGSL glass refraction into one shader pass, removed cross-window dialog blur, defaulted to static Soft Wash, and capped Ambient Orbs to 20 Hz with pause when hidden or covered.
+- Scoped Compose state collection away from 2-second telemetry ticks, reused a single Companion IPC thread, and bounded concurrent package queries.
+- Moved IPC worker job reaping to `SIGCHLD`, watched `/data/system/packages.list` inode directly, added Kconfig early-stop, skipped unchanged background `status.json` writes, and switched boot APK stamp checks to sub-second precision.
+- Shared Guard TSQ conflict backoff across Auto scene transitions and refined `cake` handling on Driver MQ.
+
+### Fixed
+
+- Fixed post-upgrade Companion stalls on FBE devices by waiting on `sys.user.0.ce_available`, watching `IN_ATTRIB` on the IPC directory, and retrying transient Package Manager lookups.
+- Fixed an RPC hang when closing the Companion before the IPC thread starts a queued session.
+- Fixed false-healthy green and low-contrast badges when battery temperature is `unknown`, and normalized VI/EN sentence casing.
+- Fixed Xiaomi AOD detection priority and removed negative PID caching in foreground app detection.
+
+## v2.7.10
+
+### Added
+
+- Added native Home, Apps, Tools and Settings screens with daemon telemetry, optional ambient lighting and language switching.
+
+### Removed
+
+- Removed the embedded web interface and its JavaScript bridge.
+
+### Changed
+
+- Replaced hand-drawn Canvas polyline glyphs with cached 24 dp optical Bezier `ImageVector` icons, equalized Bento row heights, removed nested `ModeBar` borders, and memoized AGSL refraction `RenderEffect` instances.
 
 - Detected Xiaomi `mi_display` Always-On Display via `doze_brightness` when the panel is lit so background Auto stays idle during AOD without getting stuck when the screen turns fully off.
 - Clarified Private DNS apply/restore scope, charging thermal thresholds for scenes versus active leases, and Companion app visibility in the English and Vietnamese READMEs.
 
 ### Fixed
+
+- Cleared Companion configuration on reconnect and refreshed it when the daemon reports a different revision.
+- Kept gateway-only probes selected when the gateway became unavailable and avoided presenting cached Qdisc values as live samples.
+- Reported the confirmed operating mode separately from the requested mode and verified revision when reporting Auto network settings.
+- Restored late battery sensor discovery during active telemetry, added 60-second backoff recovery for broken battery status descriptors, and cleared `errno` before `fgets()` reads.
 
 - Restored boot-primed kernel state and closed partial descriptors if daemon event-loop initialization fails.
 - Re-discovered late-appearing battery temperature sensors during foreground telemetry and reopened broken battery charging-status descriptors after a 60-second backoff.

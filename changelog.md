@@ -2,546 +2,293 @@
 
 ## v3.2.0
 
-### Backend
-- Hardened route rollback against late-arriving default route aliases (`EADDRNOTAVAIL` defer until unique) and automatically restored CWND/RWND on unselected routing tables during handover or route loss while preserving live MTU.
-- Added boot-primed `default_qdisc` rollback when daemon FD initialization fails, preserved `restore_original` on rejected reapply/resume configs, and isolated Explicit MQ mobile links from overriding the global `default_qdisc`.
-- Extended autonomous TSQ/Lowat Guard checks to screen-off route handovers without adding idle wakeups, improved Bufferbloat abandoned-worker detection (`failed`) and HTTP header trailing-whitespace parsing, and read release versions dynamically from `module.prop` in host/companion tests.
+### What's new
 
-### Companion App
-- Unified primary, tinted, neutral, and dialog action buttons across all screens with full WCAG 2.1 AA/AAA verification, synchronized `DonationDialog` copy confirmation tinting, and fixed `ThermalStepper` disabled fill.
-- Upgraded `GlassToast` with anti-bleed `scrimBacking`, semantic status dot colors, swipe-to-dismiss (0 Hz at rest), and 3-line overflow handling; aligned `GlassDialog` close button for multi-line titles and added `.imePadding()`.
-- Mapped IPC/daemon error codes and 28 configuration field errors to localized notices, fixed rapid thermal slider commit races via `ThermalDraftState`, cleared stale `pending` state on config import/recovery, fixed blank/`unknown` SoC fallback, removed `onDraw` allocations in `SlidingSegments` and `BloatGradeHero`, and pruned 283 unused legacy WebUI i18n keys.
+**Readable, swipeable notices**
+Toast banners now block background text bleed, tint their status dot for success, warnings, and errors, and can be swiped down to dismiss.
+
+**Specific error messages**
+Offline daemon states, pending reboots, and invalid config fields now tell you what went wrong instead of showing a generic failure.
+
+### Improved
+
+- Unified button sizing, borders, and disabled states across every screen and theme
+- Dialog headers keep the close button aligned on multi-line titles and move above the keyboard when typing
+- Hardware info falls back to Android's SoC name when daemon telemetry is blank
+- Copy confirmation in the Support dialog now tints the entire button green
+
+### Fixed
+
+- Autonomous TSQ guard didn't run on network switches while the screen was off
+- Switching networks or losing a route could leave CWND/RWND values on the previous routing table
+- Route rollback could target the wrong entry when a duplicate default route appeared
+- A failed daemon startup left the boot-primed default Qdisc unrestored
+- Mobile interfaces with explicit MQ queues could overwrite Wi-Fi's default Qdisc
+- Rejected reapply or resume configs could clear an active restore request
+- Bufferbloat tests could stay stuck on "Running" if the worker exited early, or reject valid HTTP headers with trailing spaces
+- Rapid taps on the battery thermal controls could flicker back to an older value
+- Importing or recovering a config could leave the header stuck on "Applying…"
+- Backgrounding the app flickered app icons and showed a false "Route changed" banner in Tools
+
+**Download:** Flash `TCP-Optimizer-Pro-v3.2.0-KSU.zip` in KernelSU or Magisk (installs the Companion app automatically). Use `TCP-Optimizer-Pro-v3.2.0-Companion.apk` only if you need to reinstall the app on its own.
 
 ## v3.1.0
 
-- Redesigned the Operating Mode selector into an icon-only SVG bar with a persistent single-line active mode badge on the header (including Auto sub-mode resolution).
-- Redesigned floating GlassDialog popups with a frosted top-right close button, translucent secondary buttons, and an anti-bleed backing layer to eliminate background text show-through across Light, Dark, and AMOLED themes.
-- Added offline SoC commercial name resolution (Snapdragon, Dimensity, Exynos, Tensor, and Kirin) on the Home hardware card while keeping raw hardware identifiers in diagnostic exports.
-- Polished Vietnamese localization across operating modes, hardware/network labels, and A/B loss delta formatting.
-- Improved Tools A/B comparison to automatically reset the baseline when switching probe type, target, or transport, and clarified the default HTTP load server placeholder (`speed.cloudflare.com`).
+### What's new
+
+**Cleaner mode bar**
+Replaced the text mode buttons on Home with a compact icon bar and a single-line active mode badge that also shows the resolved Auto sub-mode.
+
+**Readable dialogs & SoC names**
+Dialogs now use a frosted top-right close button and an anti-bleed layer so background text never shows through. The Home hardware card resolves commercial SoC names (Snapdragon, Dimensity, Exynos, Tensor, Kirin) offline while keeping raw IDs in diagnostic exports.
+
+### Improved
+
+- Polished Vietnamese labels across operating modes, hardware/network cards, and A/B loss deltas
+- Tools A/B comparison now resets its baseline automatically when you switch test type, target, or network, and shows `speed.cloudflare.com` as the default load placeholder
 
 ## v3.0.0
 
-### Added
+### What's new
 
-- Native Jetpack Compose Companion app over local Unix Domain Socket and 16 KiB-aligned JNI bridge.
-- Missing-module section in Kernel Reference for standard TCP/Qdisc options absent from the device kernel, deduplicating `bbr3`/`bbrv3`.
+**Native Companion app**
+Rebuilt the app from scratch in Jetpack Compose over a local Unix socket and 16 KiB-aligned JNI bridge.
 
-### Changed
+### Improved
 
-- Switched all TCP/Qdisc labels to raw lowercase kernel identifiers (`bbr3`, `fq`, `fq_codel`, `cake`), priority-ranked and without duplicate key sublines.
-- Collapsed AGSL glass refraction into one shader pass, removed cross-window dialog blur, defaulted to static Soft Wash, and capped Ambient Orbs to 20 Hz with pause when hidden or covered.
-- Scoped Compose state collection away from 2-second telemetry ticks, reused a single Companion IPC thread, and bounded concurrent package queries.
-- Moved IPC worker job reaping to `SIGCHLD`, watched `/data/system/packages.list` inode directly, added Kconfig early-stop, skipped unchanged background `status.json` writes, and switched boot APK stamp checks to sub-second precision.
-- Shared Guard TSQ conflict backoff across Auto scene transitions and refined `cake` handling on Driver MQ.
+- Switched TCP and Qdisc labels to raw kernel names (`bbr3`, `fq`, `fq_codel`, `cake`), ranked by priority, and added a missing-module section in Kernel Reference
+- Cut glass rendering to a single shader pass, defaulted to static Soft Wash (0 Hz), and paused animated backdrops when hidden or covered
+- Reduced idle CPU and storage writes by scoping UI updates, skipping unchanged background status writes, and speeding up kernel capability checks
+- Shared TSQ conflict backoff across Auto mode switches and refined `cake` handling on Driver MQ
 
 ### Fixed
 
-- Fixed post-upgrade Companion stalls on FBE devices by waiting on `sys.user.0.ce_available`, watching `IN_ATTRIB` on the IPC directory, and retrying transient Package Manager lookups.
-- Fixed an RPC hang when closing the Companion before the IPC thread starts a queued session.
-- Fixed false-healthy green and low-contrast badges when battery temperature is `unknown`, and normalized VI/EN sentence casing.
-- Fixed Xiaomi AOD detection priority and removed negative PID caching in foreground app detection.
+- Companion could stall after an upgrade on encrypted (FBE) devices until storage unlocked
+- Closing the app right after launch could hang a queued request
+- Unknown battery temperatures showed a misleading green badge
+- Improved Xiaomi AOD detection and stopped caching missed foreground app lookups
 
 ## v2.7.10
 
-### Added
-
-- Added native Home, Apps, Tools and Settings screens with daemon telemetry, optional ambient lighting and language switching.
-
-### Removed
-
-- Removed the embedded web interface and its JavaScript bridge.
-
-### Changed
-
-- Replaced hand-drawn Canvas polyline glyphs with cached 24 dp optical Bezier `ImageVector` icons, equalized Bento row heights, removed nested `ModeBar` borders, and memoized AGSL refraction `RenderEffect` instances.
-
-- Detected Xiaomi `mi_display` Always-On Display via `doze_brightness` when the panel is lit so background Auto stays idle during AOD without getting stuck when the screen turns fully off.
-- Clarified Private DNS apply/restore scope, charging thermal thresholds for scenes versus active leases, and Companion app visibility in the English and Vietnamese READMEs.
-
-### Fixed
-
-- Cleared Companion configuration on reconnect and refreshed it when the daemon reports a different revision.
-- Kept gateway-only probes selected when the gateway became unavailable and avoided presenting cached Qdisc values as live samples.
-- Reported the confirmed operating mode separately from the requested mode and verified revision when reporting Auto network settings.
-- Restored late battery sensor discovery during active telemetry, added 60-second backoff recovery for broken battery status descriptors, and cleared `errno` before `fgets()` reads.
-
-- Restored boot-primed kernel state and closed partial descriptors if daemon event-loop initialization fails.
-- Re-discovered late-appearing battery temperature sensors during foreground telemetry and reopened broken battery charging-status descriptors after a 60-second backoff.
-- Added bounded 15-second recovery retries when Netlink subscriptions or all screen watchers fail while preserving 0 Hz idle during normal operation.
-- Preserved route-metric CWND failure status across deduplicated network applies, prevented stale log reads from overwriting newer Logs cache, and avoided labeling overridden `tcp_retries2` values as kernel default.
-- Returned `null` instead of an empty list when Companion package scanning fails so cached Apps data is preserved, stopped asserting `mksh` without shell verification in Companion compatibility reports, and cached the timeout mode before subshell execution during Companion reinstalls.
+- Replaced the embedded WebView with native Home, Apps, Tools, and Settings screens
+- Switched to optical vector icons, cleaner row heights, and faster glass effects
+- Fixed Xiaomi AOD detection so background Auto stays idle during AOD without getting stuck on screen-off
+- Fixed stale config on reconnect, late battery sensor discovery, failed startup rollback, and cached Apps data when package scanning fails
 
 ## v2.7.9
 
-### Changed
-
-- Prioritized configuration-driven restore and safe bypass over pending network handover settle windows.
-- Condensed advanced Qdisc descriptions when disabled or in Auto mode, moved Settings toasts to the top edge with in-place updates, and styled Support copy feedback as a status badge.
-- Refined WebUI transitions, press feedback, and sheet/dialog motion to compositor-friendly transforms and opacity.
-
-### Fixed
-
-- Required a hard kill timeout on portable Package Manager invocations to prevent lingering install locks.
-- Allowed Qdisc observation buffers to reach the full declared interface queue limit before returning E2BIG.
-- Preserved CWND guard status during optimistic config updates while showing kernel-managed fallback on the Home tile.
-- Blurred app search input on filter tap, switched the horizontal filter bar edge to a CSS fade mask, and kept browser polling active after mocked page visibility changes.
+- Prioritized Restore and Pause over pending network handover waits
+- Cleaned up advanced Qdisc hints, moved Settings notices to the top, and tightened animations
+- Fixed lingering install locks, large queue buffer reads, CWND guard display during saves, and Apps search/filter behavior
 
 ## v2.7.8
 
-### Changed
-
-- Restored original network settings immediately when disable or remove markers are created, and kept route changes from applying policy while inactive.
-- Bound Qdisc updates to the selected interface index and verified advanced Qdisc options on driver-managed MQ interfaces.
-- Kept Dual Wi-Fi guard scoped to journal-owned routes without clearing foreign CWND or RWND metrics.
-
-### Fixed
-
-- Restored pending Wi-Fi power-save leases when the interface returns during normal operation.
-- Preserved thermal hysteresis across transient battery read errors, treated valid 0 C readings accurately, and prioritized thermal limits over fixed modes for active leases.
-- Hardened daemon and IPC error-descriptor handling, bounded worker shutdown and boot waits, cleared deleted-link journal slots, and honored pending retries while idle.
-- Fixed CWND cleanup on restart, manual reapply deduplication, and detached Private DNS updates when an RPC is cancelled.
-- Added Companion bridge timeouts and callback limits, handled UDS watch loss, required matching receipts for apply confirmation, stopped offline and pagehide WebUI timers, restored focus outlines on older WebViews, and preserved uninstall state when APK removal fails.
+- Restored original network settings right away when the module is disabled or marked for removal
+- Scoped Qdisc updates and Dual Wi-Fi rollback strictly to module-owned routes and interfaces
+- Fixed pending Wi-Fi lease recovery, thermal hysteresis on read errors or 0 °C readings, CWND cleanup on restart, and stuck bridge requests
 
 ## v2.7.7
 
-### Added
-
-- Added a cached-data warning when an app rescan fails.
-- Added focused control outlines for older WebViews and enabled page zoom.
-
-### Changed
-
-- Moved Reset to Auto beside the Wi-Fi profile heading and outlined the active quick-profile icon.
-- Animated tab indicators and the thermal bar with transforms.
-
-### Fixed
-
-- Preserved the latest thermal limit across Settings navigation and delayed saves.
-- Preserved cold battery readings in tenths of a degree and retried interrupted Bufferbloat downloads without grading them.
-- Blocked Companion installation and launch for disabled modules and modules pending removal. Reported incomplete APK removal separately from network restoration.
-- Updated OTA metadata after the release ZIP is publicly downloadable and prevented an older version code from replacing a newer one.
-- Read the daemon version from its command-line output when the status snapshot is unavailable.
+- Added a cached-data warning when an app rescan fails and improved focus outlines on older WebViews
+- Preserved the latest thermal limit across tab switches, handled cold battery readings accurately, and retried interrupted Bufferbloat downloads
+- Blocked Companion installs on disabled modules and updated OTA metadata only after the release ZIP is live
 
 ## v2.7.6
 
-### Added
-
-- Added sliding indicators for the Settings, network test, log, kernel reference, and donation tabs.
-- Added tap-to-copy for donation details and a brief confirmation on the copy button.
-
-### Changed
-
-- Matched app modes and quick profiles to the Home palette and gave each thermal preset its own selected color.
-- Grouped Settings rows under plain headings and gave backup feedback its own surface.
-
-### Fixed
-
-- Fixed temperature jumps and stale notices during rapid edits and delayed readback.
-- Kept notices visible inside modal dialogs, wrapped diagnostic text, and spaced long Sysctl values.
-- Removed the floating accent above the operating modes and kept bottom sheets opaque in motion.
-- Prevented the log layout from flashing during navigation and kept quick-profile rows steady during settings changes.
-- Labeled the built-in mode on app rows so filtered results explain why they appear.
+- Added sliding tab indicators and tap-to-copy feedback in the Support dialog
+- Matched app modes, quick profiles, and thermal presets to clearer color coding
+- Fixed temperature jumps during rapid edits, clipped modal notices, and flashing log lists
 
 ## v2.7.5
 
-### Added
-
-- Added distinct colors for all five operating modes, a sliding selection indicator, and a short icon animation.
-
-### Changed
-
-- Highlighted the active network profile and moved hardware details above the route summary.
-
-### Fixed
-
-- Fixed the gray status background on the top bar and hid WebView scrollbars while retaining scrolling.
+- Gave all five operating modes distinct colors with a sliding indicator
+- Highlighted the active network profile, moved hardware details up, and fixed the gray top-bar status tint
 
 ## v2.7.4
 
-### Changed
-
-- Documented the WebView requirements and the two backup and diagnostic save flows.
-- Improved disabled-control contrast and text wrapping on narrow screens.
-
-### Fixed
-
-- Applied the Auto deep-sleep limits on screen-off and AOD transitions before idle.
-- Blocked config writes after disable or removal, kept Private DNS changes and rollback running after a Companion disconnect, and verified uninstall when the APK was already absent.
-- Recovered display monitoring and battery status readers on existing wakeups, and retried identical log messages after a failed write.
-- Recognized additional cellular interfaces, improved older WebView rendering, and retried failed tab loads.
-
-### Removed
-
-- Removed an unused network profile translation key.
+- Improved contrast and text wrapping on narrow screens
+- Applied deep-sleep limits before going idle on screen-off/AOD, blocked writes after disable/remove, and kept Private DNS rollback running if the app disconnects
+- Recognized additional cellular interfaces and improved older WebView rendering
 
 ## v2.7.3
 
-### Changed
-- Improved contrast, touch targets and keyboard navigation across the three WebUI themes.
-- Reduced repeated telemetry updates and deferred offscreen rendering for long app and log lists.
-- Kept log and app lists readable in landscape and split screen.
-
-### Fixed
-- Restored the last WebUI theme when Companion opens and aligned the WebView with the keyboard.
-- Added layout fallbacks for older WebViews and kept dialogs within the safe area.
-- Refreshed the guard test timestamps before checking the live state.
-
-### Removed
-- Six unused English and Vietnamese translation keys.
+- Improved theme contrast, touch targets, keyboard navigation, and landscape/split-screen readability
+- Cut redundant telemetry updates and fixed theme/keyboard alignment when opening Companion
 
 ## v2.7.2
 
-### Changed
-- Companion Back returns to Home after dismissing any open overlay. The keyboard leaves room for text fields.
-- Settings switches and secondary controls have larger touch targets. Sheets and buttons respect reduced-motion preferences.
-- Compatibility reports read the saved Qdisc choices and accept Wi-Fi drivers without power-save readback.
-
-### Fixed
-- Background Auto releases thermal limits after sustained cooling at both slower sampling intervals and keeps recent readings visible in the WebUI.
-- Foreground app detection checks multiline freezer state and skips more OEM launchers.
-- Optional TCP retry tuning can move up or down within the recorded ROM limit. Restore returns the original value.
-- Expiring IPv6 router advertisements stay untouched when an IPv4 route update fails temporarily.
-- Restore is blocked while an apply is pending, and Bufferbloat rejects invalid HTTP response framing.
-
-### Removed
-- Unused translations and WebUI exports. The Eco filter shows only apps assigned to Eco.
+- Back now closes overlays first, then returns to Home; larger touch targets and reduced-motion support
+- Fixed thermal cooldown under slow background sampling, multiline freezer app detection, optional TCP retry rollback, and IPv6 RA safety
+- Blocked Restore while an apply is still pending and rejected malformed HTTP responses in Bufferbloat
 
 ## v2.7.1
 
-### Changed
-- Made checked switch thumbs actually visible on Dark/AMOLED and added focus outlines to every switch and App search.
-- Bumped tight controls to 40 px, padded Quick Profiles so corners stop getting clipped, and separated thermal buttons from their background.
-- Unified Kernel Reference and Support tabs; toned down the second primary button in DoT.
-- Reused interface counter FDs and stopped rescanning thermal zones for GPU/Wi-Fi sensors your phone doesn't have.
-- Action now prints the real Companion install error code instead of silently shrugging.
-
-### Fixed
-- Stopped Bufferbloat from rage-quitting slow downloads right after HTTP headers.
-- Taught the 60s Companion watchdog to reset its timer while live pushes are flowing.
-- Bumped log dedup to 1,024 bytes and rolled back half-written debug lines instead of gluing timestamps together.
-- Restored Quick Profile takeover over custom Auto settings, plus a direct fallback when `timeout` is missing.
-
-### Removed
-- Evicted 4 unused nav SVGs and 9 dead localization strings.
+- Fixed dark/AMOLED switch visibility, bumped tight controls to 40 px, and merged Kernel Reference and Support tabs
+- Reused interface counters and stopped rescanning absent GPU/Wi-Fi thermal zones
+- Fixed premature Bufferbloat aborts, Companion watchdog resets, log deduplication, and Quick Profile takeover
 
 ## v2.7.0
 
-### Added
-- Compact temperature bars on Home, a Bufferbloat A+ to D scale, a cancel button, and a second HTTP load provider.
-
-### Changed
-- Folded route details into the connection card and grouped Ping, Bufferbloat, and DoT into one tabbed panel.
-- Better keyboard access for app profiles, settings info buttons, and the USDT address (no more lone character falling onto line two).
-- Batched debug writes, cut redundant kernel readbacks, and split route observation and Companion peer discovery out on their own.
+- Added compact temperature bars on Home, Bufferbloat A+ to D grades, a cancel button, and a second load server
+- Grouped Ping, Bufferbloat, and DoT into one tabbed panel and batched debug log writes
 
 ## v2.6.2
 
-### Changed
-- Background Auto now backs off from 2s to 5s to 15s when idle instead of poking the CPU every 2 seconds all day.
-- Moved config and installer locks off flash onto runtime tmpfs, with retries for brief startup lock contention.
-- Fixed theme contrast, widened touch targets, and cleaned up the shared Wi-Fi/mobile recommendation control.
-
-### Fixed
-- Kept fresh interface flags and MTU on merge; restored Android API and conflict details in diagnostic exports.
-- Fixed recommended-profile takeover when CWND was already on, and stopped pointless thermal rescans without a skin sensor.
+- Background Auto now backs off from 2s → 5s → 15s when idle and uses tmpfs locks instead of flash
+- Improved theme contrast and touch targets, fixed profile takeover when CWND is on, and stopped rescanning missing skin sensors
 
 ## v2.6.1
 
-### Added
-- Boot-time Qdisc priming for compatible MQ leaves, naming the chosen Qdisc in reboot notices.
-
-### Changed
-- Clarified quantum, CAKE Diffserv, and low-latency descriptions.
+- Added boot-time Qdisc priming for compatible MQ queues and named the chosen Qdisc in reboot notices
 
 ## v2.6.0
 
-### Added
-- Live event-driven status pushes in Companion and mid-test Bufferbloat latency/throughput readouts.
-
-### Fixed
-- Wi-Fi diagnostics after roaming and repeated Qdisc refreshes while waiting for VPN to disconnect.
+- Added live event-driven status updates in Companion and mid-test Bufferbloat readouts
+- Fixed Wi-Fi diagnostics after roaming and repeated Qdisc refreshes while waiting on VPN
 
 ## v2.5.6
 
-### Changed
-- Routed public probes over active VPNs and blocked strict Private DNS changes while tunneled.
-- Kept pending applies across handovers and surfaced TCP ownership conflicts after kernel readback.
-- Synced Companion theme/system bars, added launcher-visible system apps, and polished WebUI accessibility.
-
-### Fixed
-- Transient Wi-Fi power-save failures, escaped Unicode, and exclusive shared-storage saves.
+- Routed public probes over active VPNs and blocked Private DNS changes while a VPN is up
+- Synced system bars with the app theme, added visible system apps, and fixed transient Wi-Fi power-save errors
 
 ## v2.5.5
 
-### Fixed
-- Persistent TCP/Qdisc conflicts after external edits — changing a network setting or hitting Reapply reclaims ownership while preserving the original value for Restore.
+- Changing a network setting or tapping Reapply now reclaims ownership after external edits while keeping original values for Restore
 
 ## v2.5.4
 
-### Changed
-- Clarified why hardware MQ limits choices to Auto and fq.
-- Hid half-loaded Home cards at startup and gave Companion a short wake window for a fresh snapshot.
-
-### Fixed
-- Companion System theme on launch and live Android light/dark switches.
-- Battery badge during cooldown; kept the TSQ cap until the battery actually cools.
-
-### Removed
-- Internal IPA control interfaces from the secondary network list.
+- Hid half-loaded Home cards on launch and clarified why hardware MQ limits choices to Auto and `fq`
+- Fixed System theme tracking, battery cooldown badges, and hidden internal IPA interfaces
 
 ## v2.5.3
 
-### Added
-- Matched cellular CLAT support for IPv4 probes and longer Bufferbloat/Private DNS timeouts.
-
-### Changed
-- Broader backlight, thermal, and radio checks; more system apps and extra HyperOS overlay filters.
-- Clarified advanced Qdisc behavior in Auto and showed driver MQ as informational.
-
-### Fixed
-- Initial TCP windows after Wi-Fi roaming/band steering while keeping expiring IPv6 RAs intact.
-- Repeated event logging after log clears and safe interface names in diagnostic exports.
+- Added cellular CLAT support for IPv4 probes and longer Bufferbloat/Private DNS timeouts
+- Fixed initial TCP windows after Wi-Fi roaming, repeated log entries after clearing, and HyperOS overlay filtering
 
 ## v2.5.2
 
-### Changed
-- Filtered repeated secondary Wi-Fi events, read channel frequency before applying windows, and filtered 3 more HyperOS overlays.
-- Bounded Companion worker shutdown, aligned import limits, and capped Wi-Fi radio probes at 2s.
-- Better narrow-screen contrast/truncation and Wi-Fi Direct names in diagnostics.
-
-### Fixed
-- Dual Wi-Fi restore now ignores self-echo Netlink events and keeps live gateway/MTU.
-- Cleared stale Signal Guard status when sampling stops and kept thermal recovery alive across screen changes.
+- Filtered repeated secondary Wi-Fi events, read channel frequency before applying windows, and improved narrow-screen contrast
+- Fixed Dual Wi-Fi restore loops and kept thermal recovery working across screen changes
 
 ## v2.5.1
 
-### Added
-- Worker restart backoff and a bounded app icon cache.
-
-### Changed
-- Served fast reads inside the IPC worker, cut redundant telemetry updates, and synced public metadata before draft releases.
-
-### Fixed
-- Companion config picker, full imports, Android Back navigation, and upgrades via Action.
-
-### Removed
-- Periodic Companion polling while idle.
+- Removed periodic idle polling, added worker restart backoff, and bounded the app icon cache
+- Fixed config picker imports, Back navigation, and upgrades via Action
 
 ## v2.5.0
 
-### Added
-- App-owned Unix socket for Companion with daemon-side peer authentication.
-
-### Changed
-- Bundled Companion APK in the module ZIP and launched it from Action.
-
-### Fixed
-- Back navigation and saving to document providers that omit display names.
+- Switched Companion to an app-owned Unix socket with peer verification and bundled the APK inside the module ZIP
 
 ## v2.4.0
 
-### Added
-- Standalone Companion app running the same WebUI, Android document picker for exports/reports, and real app labels/icons.
-
-### Changed
-- Release packaging now ships the module ZIP and signed APK with one shared checksum file.
+- Shipped the standalone Companion app with real app icons, Android document picker for backups/reports, and shared release checksums
 
 ## v2.3.2
 
-### Added
-- HTTP load throughput readout in Bufferbloat results.
-
-### Changed
-- Icon-only Home mode buttons with accessible labels, single-row 320 px temps, side-by-side A/B results, and collapsible route details.
-- Opaque top/bottom bars, unified segmented controls, consistent radii/fonts, and a 4-column 0.5°C thermal picker.
-- Regrouped System cards with side-by-side Reapply/Restore, single-line app metadata, log actions in the header, and sharper AMOLED delete contrast.
+- Switched Home modes to icon buttons, aligned 320 px temperature rows, and added HTTP throughput to Bufferbloat results
+- Unified segmented controls, rounded corners, and AMOLED delete contrast
 
 ## v2.3.1
 
-### Added
-- Read-only battery thermal bar, 0.5°C steps, 3 presets, exact picker, and a Companion-ready save adapter.
-
-### Changed
-- Moved profiles/routes into the Home header, TCP metrics into a 2×2 grid, and temps into one strip.
-- Ranked TCP/Qdisc pickers, disabled incompatible MQ queues, added real app labels with bounded icon loading, and synced probes with active language.
+- Added a 0.5 °C battery thermal bar with presets and redesigned Home with a 2×2 TCP metrics grid
+- Ranked TCP/Qdisc pickers, disabled incompatible MQ options, and loaded real app labels
 
 ## v2.3.0
 
-### Added
-- VPN protection for initial TCP windows (restores physical IPv4/IPv6 routes and resumes 5s after disconnect) plus VPN pause status in UI/reports.
-
-### Changed
-- Kept compact TSQ readouts on one line on narrow screens.
-
-### Fixed
-- Missing app icons on first visit when opening from cache.
+- Added VPN protection for initial TCP windows (pauses while connected, resumes 5s after disconnect)
+- Fixed narrow-screen TSQ wrapping and missing app icons on first load
 
 ## v2.2.6
 
-### Added
-- Installed app icons (with initial fallback) plus GitHub, Telegram, and offline bank/USDT QR codes.
-
-### Changed
-- Split daemon vs routing controls, aligned System buttons, full-width Bufferbloat button, and added a startup-only log note.
+- Added installed app icons and a Support dialog with GitHub, Telegram, and offline QR codes
+- Reorganized daemon vs. routing controls and added a startup note to empty logs
 
 ## v2.2.5
 
-### Added
-- Shared folder browser for backups and diagnostic exports, including creating folders.
-
-### Changed
-- Pinned Network/Advanced/System tabs, streamlined Export/Import flow, and simplified diagnostic preview actions.
+- Added a folder browser for backups and diagnostic reports and pinned the three Settings tabs
 
 ## v2.2.4
 
-### Added
-- Clear button for suggested backup/report filenames.
-
-### Changed
-- Unified folder picker, shorter default filenames, Android file picker on main Import, and Save file first in diagnostics.
+- Added a filename clear button, shorter default export names, and system file picker for imports
 
 ## v2.2.3
 
-### Added
-- Custom filenames/folders with overwrite confirmation, Android file picker JSON import, and Dual Wi-Fi deferral details.
-
-### Changed
-- Rechecked pending applies after backgrounding and clarified paused app-rule notices.
-
-### Fixed
-- CWND status on restore/pause, plus keyboard dismissal and focus restoration on app sheets.
+- Added custom backup filenames with overwrite confirmation and Dual Wi-Fi deferral details
+- Fixed CWND status on pause/restore and keyboard dismissal on app sheets
 
 ## v2.2.2
 
-### Added
-- Dual Wi-Fi pause notice in Home and Settings.
-
-### Changed
-- Restored Wi-Fi CWND on Dual Wi-Fi (15s resume on single Wi-Fi), released Gaming Wi-Fi lease, and deferred station queries 2.5s after link events.
+- Added Dual Wi-Fi protection (restores Wi-Fi CWND, pauses Gaming Wi-Fi lease, resumes after 15s on single Wi-Fi)
 
 ## v2.2.1
 
-### Changed
-- Single-row mobile radio readouts, preferred Kernel Reference ordering, clearer Lowat/CWND text, and shorter app hints.
-
-### Fixed
-- Kept Light theme when host WebView prefers dark; enabled TCP low-latency leases under Auto with guards intact.
-- Kept Signal Guard sampling via kernel retransmits, included restore/resume/reapply in Apply filter, wrapped RTT ranges, debounced thermal saves, and cleared Quick Profile highlights when paused.
+- Tidied mobile radio readouts and Kernel Reference ordering
+- Fixed Light theme override, TCP low-latency leases under Auto, debounced thermal saves, and Quick Profile highlights when paused
 
 ## v2.2.0
 
-### Added
-- Quick Profiles (*Maximum speed*, *Gaming / Low latency*, *Balanced & battery saving*) and live autocork/SACK/retry/ECN sysctls.
-
-### Changed
-- Auto TCP order `BBRv3 → BBRv2 → BBR → CUBIC → Westwood → H-TCP → Reno`; grouped/collapsed settings, rewritten Kernel Reference, dedicated Private DNS card, colored Bufferbloat, and compact logs.
-
-### Fixed
-- IPv6 zone IDs in local DNS, fixed manual app TSQ/Lowat limits, kernel retry labels, neutral disabled CAKE options, scoped MQ reboot notice, and informational TSQ backoff.
+- Added Quick Profiles (*Maximum speed*, *Gaming / Low latency*, *Balanced & battery saving*) and live ROM sysctl toggles
+- Reworked Auto TCP priority, Kernel Reference, Private DNS card, and colored Bufferbloat results
 
 ## v2.1.2
 
-### Fixed
-- Driver MQ reboot-wait notice, 15s mobile radio refresh, loss-capped Bufferbloat grades, same-network A/B deltas, and skipping DoT on local DNS.
-- Omitted unknown Wi-Fi generations, synced handover titles, kept all 6 bloat cells on repeats, and set a 44 px touch target on TCP retries.
+- Fixed Driver MQ reboot notices, 15s mobile radio refreshes, loss-capped Bufferbloat grades, and skipping DoT on local DNS
 
 ## v2.1.1
 
-### Changed
-- Moved all select menus to the shared bottom sheet with matched EN/VI descriptions and theme contrast.
-
-### Fixed
-- Restored page scroll after closing pickers.
+- Unified all pickers into a shared bottom sheet and fixed page scroll after closing menus
 
 ## v2.1.0
 
-### Added
-- Eight-layer compatibility report, privacy-filtered diagnostic export, Unisoc/Exynos interfaces, extra thermal sensors, and OLED panel states.
-
-### Changed
-- Runtime TCP/sysctl detection (`fq_codel` fallback), excluded CLAT/VPN from physical tuning, stripped local mobile gateways, and required full TLS/CA verification before switching Private DNS.
+- Added the 8-layer compatibility report, privacy-filtered diagnostic exports, and broader SoC/sensor support
+- Excluded CLAT/VPN from physical tuning and required full TLS verification before changing Private DNS
 
 ## v2.0.2
 
-### Fixed
-- Associated AP from BSS cache, valid RSSI preservation, concurrent apply/resume deadlines, and paused/Qdisc/recommended labels.
+- Fixed Wi-Fi AP detection from BSS cache, RSSI preservation, and paused/recommended labels
 
 ## v2.0.1
 
-### Fixed
-- AP BSSID from station replies, rounded Bufferbloat delta, single battery thermal dot, and reused standby mobile readback.
+- Fixed AP BSSID lookup, Bufferbloat delta rounding, and standby mobile readback
 
 ## v2.0.0
 
-### Added
-- Thermal, TSQ, link, and lease readback, Bufferbloat grade in grid, and a separate boot Qdisc switch.
-
-### Changed
-- Left Wi-Fi power saving with Android (opt-in F16 Gaming lease), isolated secondary Wi-Fi, `10/20` on 2.4 GHz, 5s Gaming overlay hold, Signal Guard 4s recovery, and median of 5 idle ICMP probes.
+- Added live thermal, TSQ, link, and lease readback plus a separate boot Qdisc switch
+- Left Wi-Fi power save to Android by default (opt-in Gaming lease), tuned 2.4 GHz CWND, and improved Signal Guard recovery
 
 ## v1.9.4
 
-### Fixed
-- Mobile radio field splitting on `mksh`, eSIM slot indices, ICMP warmup, 64 MiB/4.8s/7.5s Cloudflare streaming, preserved idle ping tiles, and missing units.
+- Fixed mobile radio parsing on `mksh`, eSIM slot detection, and Cloudflare Bufferbloat streaming limits
 
 ## v1.9.3
 
-### Added
-- On-demand Bufferbloat test, Home A/B latency comparison, and active SIM LTE/5G/RSRP refresh.
+- Added on-demand Bufferbloat testing, Home A/B latency comparison, and live LTE/5G signal refresh
 
 ## v1.9.2
 
-### Added
-- Timestamped JSON backup export/import, bounded `TCP/853` DoT ClientHello probe, legacy bridge support, disable/remove markers, and journal retention on failed uninstall.
+- Added JSON backup export/import, DoT `TCP/853` checks, disable/remove markers, and safer uninstall recovery
 
 ## v1.9.1
 
-### Fixed
-- Gateway-only ping metrics, `Inactive` standby link labels, confirmed Driver MQ on Home, and device RAM in details.
-
-### Removed
-- Stray Python cache files from the archive.
+- Fixed gateway-only ping metrics, standby link labels, Driver MQ status on Home, and device RAM display
 
 ## v1.9.0
 
-### Added
-- Tappable Wi-Fi diagnostics, selectable/custom egress-bound ping targets, and read-only Private DNS + DoT check.
-
-### Changed
-- Collapsible route diagnostics, Bento kernel verification card, and synced daemon/WebUI versions.
-
-### Fixed
-- Label wrapping in Settings and Apps.
+- Added Wi-Fi diagnostics, custom ping targets, read-only Private DNS + DoT checks, and collapsible route details
 
 ## v1.8.1
 
-### Changed
-- Explained Auto TCP/Qdisc picks in details and moved CAKE Diffserv to segmented buttons.
-
-### Fixed
-- Displayed the running daemon version in the header.
+- Explained Auto TCP/Qdisc choices in details, moved CAKE Diffserv to segmented buttons, and showed the running daemon version
 
 ## v1.8.0
 
-### Added
-- Optional Gaming Wi-Fi and TCP leases, independent IPv4/IPv6 `initcwnd`/`initrwnd`, PIE/FQ-PIE, MTU quantum, CAKE Diffserv, expanded Wi-Fi diagnostics, and KSU Next OTA + release workflow.
-
-### Changed
-- Leases, route windows, and advanced Qdisc options default off on fresh installs.
+- Added optional Gaming Wi-Fi/TCP leases, separate IPv4/IPv6 initial windows, PIE/FQ-PIE, MTU quantum, CAKE Diffserv, and KSU OTA updates
+- Defaulted optional leases, route windows, and advanced Qdisc tweaks to off on fresh installs
 
 ## v1.7.0
 
-### Added
-- Cellular/VPN detection, handover debounce, first/min–max RTT metrics, and a copy-logs button.
-
-### Changed
-- Replaced hardcoded device profiles with runtime TCP/Qdisc capability detection.
+- Replaced hardcoded device profiles with live kernel TCP/Qdisc detection and added cellular/VPN handover handling
 
 ## v1.6.1
 
-### Changed
-- Shipped the C11 Netlink daemon with 16 KiB ARM64 ELF alignment and refined EN/VI WebUI.
-
-### Fixed
-- TSO `errno=16` handling and WebView diagnostic export.
+- Shipped the C11 Netlink daemon with 16 KiB ARM64 alignment, refined EN/VI UI, and fixed diagnostic exports

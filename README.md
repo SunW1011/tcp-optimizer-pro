@@ -2,24 +2,24 @@
 
 # TCP Optimizer Pro
 
-Kernel-verified TCP congestion control, Qdisc, CWND/RWND and thermal queue management for rooted ARM64 Android devices (`API 26–37`).
+Tunes TCP congestion control, packet queues, initial windows, and thermal send limits on rooted ARM64 Android devices (`API 26–37`), and verifies every change directly from the kernel.
 
-## Architecture
+## What it does
 
-- **Daemon (`tcp_daemon`):** Event-driven C11 daemon with 0 Hz idle, per-boot ROM snapshots and automatic restore on pause, disable or uninstall.
-- **Companion (`vn.sunw.tcpoptimizer`):** Jetpack Compose UI (no WebView, no `INTERNET` or broad storage permissions) over a local Unix socket and 16 KiB-aligned JNI bridge, authenticated by peer UID, process mapping and pinned APK signing certificate.
-- **Kernel Visibility:** Raw lowercase kernel identifiers (`bbr3`, `fq`, `fq_codel`, `cake`) ranked by priority, Driver MQ vs. Explicit MQ detection, 8-layer compatibility report, native Ping/Bufferbloat/DoT probes and SAF JSON backup.
+- **Background daemon:** Lightweight C11 service that stays idle at 0 Hz when nothing changes, snapshots your ROM defaults on boot, and restores them when paused, disabled, or uninstalled.
+- **Native Companion app:** Jetpack Compose interface talking over a local Unix socket — no WebView, no internet permission, and no broad storage access.
+- **Real kernel readback:** Shows raw kernel names (`bbr3`, `fq`, `fq_codel`, `cake`), distinguishes Driver MQ from Explicit MQ, and includes Ping, Bufferbloat, DoT tests, and JSON backup.
 
-## Install & Upgrade
+## Install
 
 1. Verify `TCP-Optimizer-Pro-<tag>-KSU.zip` against `SHA256SUMS` from the same release.
-2. Flash in KernelSU or a compatible root manager and reboot (installs the signed Companion APK automatically; **Action** opens or reinstalls it).
-3. Keep the same signing key for in-place upgrades; uninstall the existing Companion APK if switching keys.
+2. Flash the ZIP in KernelSU or Magisk and reboot — the Companion app installs automatically (use **Action** to open or reinstall it).
+3. Keep the same signing key for upgrades, or uninstall the old Companion app first if switching keys.
 
-## Runtime Guards
+## Good to know
 
-- Background `Auto` samples only while interactive and stops on screen-off or AOD.
-- Dual Wi-Fi restores owned Wi-Fi CWND/RWND and releases the Wi-Fi power-save lease; VPN, weak signal, thermal limit and ROM TSQ overrides defer affected knobs independently.
-- On Driver MQ, boot priming sets `default_qdisc` for newly created leaves without replacing the driver’s root tree.
+- Background Auto only samples while the screen is awake and pauses on screen-off or AOD.
+- Dual Wi-Fi, active VPNs, weak Wi-Fi signal, battery heat, and ROM TSQ overrides step back only the settings they affect.
+- On Driver MQ interfaces, boot priming sets `default_qdisc` for new queues without replacing the driver's root tree.
 
-Report issues with module version, Android version, device, kernel and exported diagnostics at [GitHub Issues](https://github.com/SunW1011/tcp-optimizer-pro/issues).
+Found a bug? Open an issue on [GitHub](https://github.com/SunW1011/tcp-optimizer-pro/issues) with your module version, device, Android/kernel version, and exported diagnostics.

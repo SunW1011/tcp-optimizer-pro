@@ -2,24 +2,24 @@
 
 # TCP Optimizer Pro
 
-Điều phối thuật toán TCP, Qdisc, CWND/RWND và hàng đợi gửi theo nhiệt độ có xác nhận readback trực tiếp từ kernel cho thiết bị Android ARM64 đã root (`API 26–37`).
+Tối ưu thuật toán TCP, hàng đợi gói tin (Qdisc), cửa sổ khởi tạo và giới hạn gửi theo nhiệt độ cho máy Android ARM64 đã root (`API 26–37`), có đọc lại trực tiếp từ kernel để xác nhận.
 
-## Kiến trúc
+## Điểm chính
 
-- **Daemon (`tcp_daemon`):** Viết bằng C11 theo sự kiện, ngủ 0 Hz khi rảnh, chụp trạng thái gốc của ROM mỗi lần khởi động và tự hoàn nguyên khi tạm dừng, tắt hoặc gỡ bỏ.
-- **Companion (`vn.sunw.tcpoptimizer`):** Jetpack Compose (không WebView, không quyền `INTERNET` hay bộ nhớ diện rộng), kết nối qua Unix socket nội bộ và JNI căn chỉnh 16 KiB, xác thực theo UID, ánh xạ tiến trình và chứng chỉ ký APK đã ghim.
-- **Đọc trực tiếp từ kernel:** Tên định danh kernel chữ thường nguyên bản (`bbr3`, `fq`, `fq_codel`, `cake`) xếp hạng ưu tiên, phân biệt Driver MQ / Explicit MQ, báo cáo tương thích 8 lớp, đo Ping/Bufferbloat/DoT native và sao lưu JSON qua SAF.
+- **Daemon chạy nền nhẹ:** Viết bằng C11, giữ 0 Hz khi không có thay đổi, tự lưu cấu hình gốc của ROM lúc khởi động và trả về như cũ khi tạm dừng, tắt hoặc gỡ module.
+- **Ứng dụng Companion native:** Giao diện Jetpack Compose kết nối qua Unix socket nội bộ — không WebView, không xin quyền mạng hay quyền đọc toàn bộ bộ nhớ.
+- **Kiểm chứng trực tiếp từ kernel:** Hiển thị đúng tên gốc của kernel (`bbr3`, `fq`, `fq_codel`, `cake`), phân biệt Driver MQ / Explicit MQ, tích hợp đo Ping, Bufferbloat, DoT và sao lưu JSON.
 
-## Cài đặt & Nâng cấp
+## Cài đặt
 
-1. Đối chiếu `TCP-Optimizer-Pro-<tag>-KSU.zip` với `SHA256SUMS` của cùng bản phát hành.
-2. Flash trong KernelSU hoặc trình quản lý root tương thích rồi khởi động lại (tự cài APK Companion đã ký; nút **Action** dùng để mở hoặc cài lại).
-3. Giữ cùng khóa ký khi flash đè; gỡ APK Companion cũ trước nếu đổi sang bản build khác khóa ký.
+1. Đối chiếu `TCP-Optimizer-Pro-<tag>-KSU.zip` với `SHA256SUMS` trong cùng bản phát hành.
+2. Flash trong KernelSU hoặc Magisk rồi khởi động lại — ứng dụng Companion sẽ tự cài (dùng nút **Action** để mở hoặc cài lại).
+3. Giữ cùng khóa ký khi cập nhật đè; nếu đổi bản build khác khóa ký, gỡ ứng dụng Companion cũ trước.
 
-## Cơ chế bảo vệ
+## Lưu ý khi sử dụng
 
-- `Auto` nền chỉ lấy mẫu khi màn hình tương tác và dừng hẳn khi tắt màn hình hoặc vào AOD.
-- Dual Wi-Fi hoàn nguyên CWND/RWND trên Wi-Fi và trả lease tiết kiệm điện; VPN, tín hiệu yếu, ngưỡng nhiệt pin và việc ROM ghi đè TSQ tạm hoãn độc lập từng tham số liên quan.
-- Trên Driver MQ, khởi tạo lúc boot đặt `default_qdisc` cho các lá tạo mới mà không thay thế cây gốc của driver.
+- Chế độ Tự động chạy nền chỉ lấy mẫu khi màn hình sáng và dừng hẳn khi tắt màn hình hoặc vào AOD.
+- Khi có Wi-Fi kép, VPN, sóng Wi-Fi yếu, pin nóng hoặc ROM tự chỉnh TSQ, module chỉ tạm nhường đúng phần bị ảnh hưởng.
+- Với giao diện Driver MQ, tùy chọn khởi tạo lúc boot sẽ đặt `default_qdisc` cho các hàng đợi tạo mới mà không phá cây gốc của driver.
 
-Khi báo lỗi tại [GitHub Issues](https://github.com/SunW1011/tcp-optimizer-pro/issues), đính kèm phiên bản module, phiên bản Android, mẫu máy, kernel và báo cáo chẩn đoán xuất từ ứng dụng.
+Báo lỗi tại [GitHub Issues](https://github.com/SunW1011/tcp-optimizer-pro/issues) kèm phiên bản module, mẫu máy, Android/kernel và báo cáo chẩn đoán xuất từ ứng dụng.

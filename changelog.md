@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.2.0
+
+### Backend
+- Hardened route rollback against late-arriving default route aliases (`EADDRNOTAVAIL` defer until unique) and automatically restored CWND/RWND on unselected routing tables during handover or route loss while preserving live MTU.
+- Added boot-primed `default_qdisc` rollback when daemon FD initialization fails, preserved `restore_original` on rejected reapply/resume configs, and isolated Explicit MQ mobile links from overriding the global `default_qdisc`.
+- Extended autonomous TSQ/Lowat Guard checks to screen-off route handovers without adding idle wakeups, improved Bufferbloat abandoned-worker detection (`failed`) and HTTP header trailing-whitespace parsing, and read release versions dynamically from `module.prop` in host/companion tests.
+
+### Companion App
+- Unified primary, tinted, neutral, and dialog action buttons across all screens with full WCAG 2.1 AA/AAA verification, synchronized `DonationDialog` copy confirmation tinting, and fixed `ThermalStepper` disabled fill.
+- Upgraded `GlassToast` with anti-bleed `scrimBacking`, semantic status dot colors, swipe-to-dismiss (0 Hz at rest), and 3-line overflow handling; aligned `GlassDialog` close button for multi-line titles and added `.imePadding()`.
+- Mapped IPC/daemon error codes and 28 configuration field errors to localized notices, fixed rapid thermal slider commit races via `ThermalDraftState`, cleared stale `pending` state on config import/recovery, fixed blank/`unknown` SoC fallback, removed `onDraw` allocations in `SlidingSegments` and `BloatGradeHero`, and pruned 283 unused legacy WebUI i18n keys.
+
 ## v3.1.0
 
 - Redesigned the Operating Mode selector into an icon-only SVG bar with a persistent single-line active mode badge on the header (including Auto sub-mode resolution).

@@ -1,6 +1,6 @@
 [English](readme.md)
 
-# TCP Optimizer Pro v3.0.0
+# TCP Optimizer Pro
 
 Điều phối thuật toán TCP, Qdisc, CWND/RWND và hàng đợi gửi theo nhiệt độ có xác nhận readback trực tiếp từ kernel cho thiết bị Android ARM64 đã root (`API 26–37`).
 
@@ -12,7 +12,7 @@
 
 ## Cài đặt & Nâng cấp
 
-1. Đối chiếu `TCP-Optimizer-Pro-v3.0.0-KSU.zip` với `SHA256SUMS`.
+1. Đối chiếu `TCP-Optimizer-Pro-<tag>-KSU.zip` với `SHA256SUMS` của cùng bản phát hành.
 2. Flash trong KernelSU hoặc trình quản lý root tương thích rồi khởi động lại (tự cài APK Companion đã ký; nút **Action** dùng để mở hoặc cài lại).
 3. Giữ cùng khóa ký khi flash đè; gỡ APK Companion cũ trước nếu đổi sang bản build khác khóa ký.
 

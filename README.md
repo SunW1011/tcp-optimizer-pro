@@ -1,6 +1,6 @@
 [Tiếng Việt](README.vi.md)
 
-# TCP Optimizer Pro v3.0.0
+# TCP Optimizer Pro
 
 Kernel-verified TCP congestion control, Qdisc, CWND/RWND and thermal queue management for rooted ARM64 Android devices (`API 26–37`).
 
@@ -12,7 +12,7 @@ Kernel-verified TCP congestion control, Qdisc, CWND/RWND and thermal queue manag
 
 ## Install & Upgrade
 
-1. Verify `TCP-Optimizer-Pro-v3.0.0-KSU.zip` against `SHA256SUMS`.
+1. Verify `TCP-Optimizer-Pro-<tag>-KSU.zip` against `SHA256SUMS` from the same release.
 2. Flash in KernelSU or a compatible root manager and reboot (installs the signed Companion APK automatically; **Action** opens or reinstalls it).
 3. Keep the same signing key for in-place upgrades; uninstall the existing Companion APK if switching keys.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.2.1
+
+### Branding
+- Rebranded to **Sun Network Manager (SNM)** (compact `SNM` launcher label; preserved `vn.sunw.tcpoptimizer` and module `id` for seamless in-place upgrades).
+- Replaced launcher icon with a 3-layer Liquid Glass VectorDrawable Adaptive Icon (`mipmap-anydpi`) tailored for HyperOS 4 and Android 17 Monochrome Themed Icons.
+- Added a `1280×640` (`2:1`) `banner.webp` for KernelSU Next and compatible module managers.
+
 ## v3.2.0
 
 ### What's new

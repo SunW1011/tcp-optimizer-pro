@@ -1,6 +1,6 @@
 [Tiếng Việt](README.vi.md)
 
-# TCP Optimizer Pro
+# Sun Network Manager (SNM)
 
 Tunes TCP congestion control, packet queues, initial windows, and thermal send limits on rooted ARM64 Android devices (`API 26–37`), and verifies every change directly from the kernel.
 

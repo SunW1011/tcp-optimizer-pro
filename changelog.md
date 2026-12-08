@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.2.3
+
+### What's new
+
+- Redesigned the module installer banner for Sun Network Manager (SNM) with clean 42-column alignment, auto-detected root manager, and device/kernel summary
+- Updated Action and Uninstall script messages to match the Sun Network Manager branding
+
 ## v3.2.2
 
 ### What's new

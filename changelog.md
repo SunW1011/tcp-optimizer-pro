@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.2.2
+
+### What's new
+
+- Unified thermal bar and indicator colors cleanly across Light, Dark, and AMOLED themes without harsh outlines or muddy text
+- Calibrated 4-tier temperature thresholds for battery, CPU, GPU, and Wi-Fi to match modern flagship chips
+- Finished Sun Network Manager branding in the top bar, config export filenames, and Vietnamese labels
+
 ## v3.2.1
 
 ### Branding

@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.3.0
+
+### What's new
+
+- Added Hotspot and Tethering Guard to pause aggressive route tuning while sharing your connection and resume cleanly afterward.
+- Added Low-Battery Eco Guard with a configurable 5%–50% threshold when unplugged.
+- Expanded Adaptive Cellular Signal Guard with mobile signal quality and packet-loss protection.
+- Added Per-Network Wi-Fi Profiles (up to 16 SSID/BSSID rules) to override TCP, Qdisc, CWND, and Wi-Fi lease per network.
+- Added DNS Latency Race with 1-tap Private DNS apply across 5 public resolvers while keeping zero Internet permission in the app.
+- Added Auto-Tune Benchmark Wizard to test compatible TCP and Qdisc pairs, score results, and roll back safely on cancel.
+- Added Local Benchmark History (up to 50 sessions) with cross-session A/B comparison.
+- Added Quick Settings Tile for 1-tap pause/resume and App Shortcuts for DNS Race, Auto-Tune, and Diagnostics.
+
 ## v3.2.4
 
 ### What's new

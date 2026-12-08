@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.2.4
+
+### What's new
+
+- Reduced unnecessary background debug log and state writes during brief screen-off and AOD pulses while keeping instant unlock response and 0 Hz idle
+- Improved CWND/RWND rollback when route metrics change within the same routing table and extended Auto TCP fallback through Westwood and Reno
+- Hardened installer, boot, Action, and Companion lock scripts across mksh and BusyBox shells
+- Standardized diagnostic report export and clipboard names to snm-diag across the Companion app
+
 ## v3.2.3
 
 ### What's new

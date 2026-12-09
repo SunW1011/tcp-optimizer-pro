@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.3.1
+
+### What's new
+
+- Upgraded the SNM Quick Settings tile to open a quick mode picker dialog (Auto, Gaming, Power Save, Pause/Resume) with an Open SNM action, and made long-pressing the tile open the app directly
+- Improved Auto-Tune reliability with immediate abort on live network route changes and automatic baseline recovery after temporary disconnects
+- Added live queue compatibility warnings in the per-Wi-Fi profile editor and expanded Private DNS provider matching in DNS Latency Race
+- Hardened tethering, battery eco, cellular signal guards, Wi-Fi roaming stability, and background task timeout handling
+
 ## v3.3.0
 
 ### What's new

@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.3.2
+
+### What's new
+
+- Added one-tap debug log export (snm-debug-YYYYMMDD-HHMM.log) directly from the Debug log screen.
+- Changed Home status and TSQ backoff notices to a rounded banner with concise single-line text and tap-to-read details, capping active guard chips to two plus an overflow counter.
+- Changed Vietnamese and English UI copy across Home, Tools, and Settings to remove repetitive subtitles, redundant prefixes, and mixed-language labels.
+- Changed diagnostic reports to display local timestamps, omit unavailable error codes, and print None when no warnings exist.
+- Changed background debug log and compatibility exports to use Sun Network Manager and snm-debug.log naming consistently.
+- Fixed overnight AOD and brief screen-wake debug log flooding by coalescing repeated idle display transitions while preserving interactive, route, profile, and backoff events.
+
 ## v3.3.1
 
 ### What's new

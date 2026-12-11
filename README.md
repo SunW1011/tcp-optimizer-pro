@@ -9,6 +9,21 @@ Tunes TCP congestion control, packet queues, initial windows, and thermal send l
 - **Background daemon:** Lightweight C11 service that stays idle at 0 Hz when nothing changes, snapshots your ROM defaults on boot, and restores them when paused, disabled, or uninstalled.
 - **Native Companion app:** Jetpack Compose interface talking over a local Unix socket — no WebView, no internet permission, and no broad storage access.
 - **Real kernel readback:** Shows raw kernel names (`bbr3`, `fq`, `fq_codel`, `cake`), distinguishes Driver MQ from Explicit MQ, and includes Ping, Bufferbloat, DoT tests, and JSON backup.
+- **Per-Wi-Fi Profiles** match up to 16 SSID or BSSID rules. Choose TCP, Qdisc, initial congestion window (CWND), and Wi-Fi lease settings for each network. The editor warns about incompatible queues.
+- **Hotspot and Battery Eco guards** ease tuning while sharing a connection or when an unplugged battery falls below your chosen threshold (5–50%). The cellular guard also accounts for weak signal and packet loss.
+- **Auto-Tune wizard** compares compatible TCP and Qdisc pairs, scores the results, and restores the baseline on cancellation. A route change stops the test. Compare up to 50 saved benchmark sessions locally.
+- **DNS Latency Race** compares five public resolvers and lets you apply a Private DNS provider in one tap.
+- **Quick Settings Tile** opens a picker for Auto, Gaming, Power Save, and Pause/Resume. Open SNM from the picker or long-press the tile. App shortcuts open DNS Race, Auto-Tune, and Diagnostics.
+
+## Reports and backups
+
+| What you save | Filename or location |
+| --- | --- |
+| Diagnostic report | `snm-diag-YYYYMMDD-HHMM.txt` |
+| Debug log exported from the app | `snm-debug-YYYYMMDD-HHMM.log` |
+| Configuration exported from the app | `snm-config-YYYYMMDD-HHMM.json` |
+| Background daemon log | `/sdcard/Download/snm-debug.log` |
+| Legacy CLI configuration backup | `SNM-config-*.json` |
 
 ## Install
 

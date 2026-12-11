@@ -1,5 +1,23 @@
 # Changelog
 
+## v3.5.0
+
+### Added
+
+- Support for Quad9 and Control D in Private DNS selection and one-tap DNS Race apply, matching all five benchmarked DNS providers.
+
+### Changed
+
+- Standardized TCP congestion control selection to the five Android-supported algorithms (bbr3, bbr, cubic, westwood, and reno), removing obsolete aliases.
+- Refined Vietnamese and English copy, unit spacing, and punctuation across the Companion app for consistent display.
+- Hardened configuration writes, log rotation, and release verification for improved reliability across Android storage layers.
+
+### Fixed
+
+- Eliminated background 1 Hz UI polling on the Diagnostics screen and idle backdrop redraws on Android 8–12 to preserve true 0 Hz idle rendering.
+- Fixed Private DNS verification, Auto-Tune error handling, and RAM unit formatting in the Companion app.
+- Fixed uninstall verification when the Companion helper script is unavailable on Android.
+
 ## v3.4.0
 
 ### Changed
@@ -8,7 +26,7 @@
 - Refined nested card, tile, banner, and dialog corner geometry for consistent concentric spacing across screens.
 - Reduced Compose layout overhead and added a size-bounded app icon cache with automatic memory trimming for smoother scrolling in Apps.
 - Polished the Telemetry Aurora backdrop on Android 8–12 with smooth layered gradients, one-shot mode crossfades, and 0 Hz idle rendering.
-- Trimmed unused localization strings and redundant release-build keep rules to keep the Companion app lean.
+- Reduced the size of the Companion app by removing unused translations.
 
 ### Fixed
 

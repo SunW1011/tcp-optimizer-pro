@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.5.1
+
+### Changed
+
+- Tightened code quality, static analysis, and runtime efficiency across the daemon, module scripts, and Companion app while keeping 0 Hz idle behavior.
+- Refined Companion UI rendering, touch targets, and English/Vietnamese micro-typography for clearer diagnostics and smoother interaction.
+
+### Fixed
+
+- Hardened daemon lock recording, configuration persistence, and file export handling against interrupted writes and filesystem edge cases.
+- Fixed signed zero latency formatting (+0.0 ms / -0.0 ms) in network tools and aligned Quick Settings tile status updates.
+- Corrected legacy configuration backup filename documentation and remaining Private DNS description text.
+
 ## v3.5.0
 
 ### Added

@@ -23,12 +23,12 @@ Tunes TCP congestion control, packet queues, initial windows, and thermal send l
 | Debug log exported from the app | `snm-debug-YYYYMMDD-HHMM.log` |
 | Configuration exported from the app | `snm-config-YYYYMMDD-HHMM.json` |
 | Background daemon log | `/sdcard/Download/snm-debug.log` |
-| Legacy CLI configuration backup | `SNM-config-*.json` |
+| Legacy CLI configuration backup | `TCP-Optimizer-Pro-config-*.json` |
 
 ## Install
 
 1. Verify `TCP-Optimizer-Pro-<tag>-KSU.zip` against `SHA256SUMS` from the same release.
-2. Flash the ZIP in KernelSU or Magisk and reboot — the Companion app installs automatically (use **Action** to open or reinstall it).
+2. Flash the ZIP in KernelSU or Magisk and reboot. The Companion app installs automatically. Use **Action** to open or reinstall it.
 3. Keep the same signing key for upgrades, or uninstall the old Companion app first if switching keys.
 
 ## Good to know

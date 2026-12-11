@@ -22,13 +22,13 @@ SNM điều chỉnh thuật toán kiểm soát tắc nghẽn TCP, hàng đợi g
 | Báo cáo chẩn đoán | `snm-diag-YYYYMMDD-HHMM.txt` |
 | Nhật ký gỡ lỗi xuất từ ứng dụng | `snm-debug-YYYYMMDD-HHMM.log` |
 | Cấu hình xuất từ ứng dụng | `snm-config-YYYYMMDD-HHMM.json` |
-| Nhật ký do dịch vụ nền ghi | `/sdcard/Download/snm-debug.log` |
-| Bản sao lưu cấu hình bằng dòng lệnh kiểu cũ | `SNM-config-*.json` |
+| Nhật ký của daemon | `/sdcard/Download/snm-debug.log` |
+| Bản sao lưu cấu hình bằng dòng lệnh kiểu cũ | `TCP-Optimizer-Pro-config-*.json` |
 
 ## Cài đặt
 
 1. Đối chiếu mã kiểm SHA-256 của `TCP-Optimizer-Pro-<tag>-KSU.zip` với tệp `SHA256SUMS` trong cùng bản phát hành.
-2. Cài tệp ZIP bằng KernelSU hoặc Magisk rồi khởi động lại. Ứng dụng đồng hành sẽ tự cài. Dùng nút **Action** để mở hoặc cài lại ứng dụng.
+2. Cài tệp ZIP bằng KernelSU hoặc Magisk rồi khởi động lại. Module sẽ tự cài ứng dụng đồng hành. Dùng nút **Action** để mở hoặc cài lại ứng dụng.
 3. Khi cập nhật, hãy dùng bản được ký bằng cùng một khóa. Nếu chuyển sang bản dùng khóa khác, hãy gỡ ứng dụng đồng hành cũ trước.
 
 ## Lưu ý khi sử dụng

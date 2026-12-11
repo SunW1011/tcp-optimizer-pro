@@ -1,5 +1,21 @@
 # Changelog
 
+## v3.5.2
+
+### Changed
+
+- Improved Liquid Glass ambient backdrop pacing across 60 Hz to 165 Hz+ and LTPO displays to reduce idle UI thread wakeups without hardcoding refresh rates.
+- Changed the standalone backend diagnostic check to print to console output by default and save a report file to Downloads only when explicitly requested.
+
+### Fixed
+
+- Fixed Quick Settings Tile occasionally staying on an optimistic state when the daemon timed out, disconnected, or entered reboot-pending mode.
+- Fixed Companion telemetry not reflecting stale status or expired signal readings when consecutive daemon snapshots were unchanged.
+- Fixed app scanning failing on devices with malformed OEM or split-APK package resources.
+- Fixed stale picker and confirmation dialogs in Tools reappearing after reconnecting to the daemon.
+- Fixed diagnostic and debug log export cache races and prevented empty files from being left behind when saving fails.
+- Fixed module installer error propagation and removed an outdated fallback version label during installation.
+
 ## v3.5.1
 
 ### Changed

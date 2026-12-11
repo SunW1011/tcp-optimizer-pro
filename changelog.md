@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.4.0
+
+### Changed
+
+- Preserved active probe comparisons, benchmark history, app search filters, and Auto-Tune progress across screen rotations and theme or language changes.
+- Refined nested card, tile, banner, and dialog corner geometry for consistent concentric spacing across screens.
+- Reduced Compose layout overhead and added a size-bounded app icon cache with automatic memory trimming for smoother scrolling in Apps.
+- Polished the Telemetry Aurora backdrop on Android 8–12 with smooth layered gradients, one-shot mode crossfades, and 0 Hz idle rendering.
+- Trimmed unused localization strings and redundant release-build keep rules to keep the Companion app lean.
+
+### Fixed
+
+- Removed duplicate Hotspot and Battery Eco status banners on Home when the matching guard chip is already visible.
+- Prevented rapid double-taps from opening overlapping system file pickers when saving diagnostic reports or debug logs.
+
 ## v3.3.3
 
 ### Changed
@@ -37,124 +52,126 @@
 
 ## v3.3.1
 
-### What's new
+### Added
 
-- Upgraded the SNM Quick Settings tile to open a quick mode picker dialog (Auto, Gaming, Power Save, Pause/Resume) with an Open SNM action, and made long-pressing the tile open the app directly
-- Improved Auto-Tune reliability with immediate abort on live network route changes and automatic baseline recovery after temporary disconnects
-- Added live queue compatibility warnings in the per-Wi-Fi profile editor and expanded Private DNS provider matching in DNS Latency Race
-- Hardened tethering, battery eco, cellular signal guards, Wi-Fi roaming stability, and background task timeout handling
+- Added live queue compatibility warnings in the per-Wi-Fi profile editor and expanded Private DNS provider matching in DNS Latency Race.
+
+### Changed
+
+- Upgraded the SNM Quick Settings tile to open a quick mode picker dialog (Auto, Gaming, Power Save, Pause/Resume) with an Open SNM action, and made long-pressing the tile open the app directly.
+
+### Fixed
+
+- Improved Auto-Tune reliability with immediate abort on live network route changes and automatic baseline recovery after temporary disconnects.
+- Hardened tethering, battery eco, cellular signal guards, Wi-Fi roaming stability, and background task timeout handling.
 
 ## v3.3.0
 
-### What's new
+### Added
 
 - Added Hotspot and Tethering Guard to pause aggressive route tuning while sharing your connection and resume cleanly afterward.
 - Added Low-Battery Eco Guard with a configurable 5%–50% threshold when unplugged.
-- Expanded Adaptive Cellular Signal Guard with mobile signal quality and packet-loss protection.
 - Added Per-Network Wi-Fi Profiles (up to 16 SSID/BSSID rules) to override TCP, Qdisc, CWND, and Wi-Fi lease per network.
 - Added DNS Latency Race with 1-tap Private DNS apply across 5 public resolvers while keeping zero Internet permission in the app.
 - Added Auto-Tune Benchmark Wizard to test compatible TCP and Qdisc pairs, score results, and roll back safely on cancel.
 - Added Local Benchmark History (up to 50 sessions) with cross-session A/B comparison.
 - Added Quick Settings Tile for 1-tap pause/resume and App Shortcuts for DNS Race, Auto-Tune, and Diagnostics.
 
+### Changed
+
+- Expanded Adaptive Cellular Signal Guard with mobile signal quality and packet-loss protection.
+
 ## v3.2.4
 
-### What's new
+### Changed
 
-- Reduced unnecessary background debug log and state writes during brief screen-off and AOD pulses while keeping instant unlock response and 0 Hz idle
-- Improved CWND/RWND rollback when route metrics change within the same routing table and extended Auto TCP fallback through Westwood and Reno
-- Hardened installer, boot, Action, and Companion lock scripts across mksh and BusyBox shells
-- Standardized diagnostic report export and clipboard names to snm-diag across the Companion app
+- Extended Auto TCP fallback through Westwood and Reno.
+- Standardized diagnostic report export and clipboard names to `snm-diag` across the Companion app.
+
+### Fixed
+
+- Reduced unnecessary background debug log and state writes during brief screen-off and AOD pulses while keeping instant unlock response and 0 Hz idle.
+- Improved CWND/RWND rollback when route metrics change within the same routing table.
+- Hardened installer, boot, Action, and Companion lock scripts across `mksh` and BusyBox shells.
 
 ## v3.2.3
 
-### What's new
+### Changed
 
-- Redesigned the module installer banner for Sun Network Manager (SNM) with clean 42-column alignment, auto-detected root manager, and device/kernel summary
-- Updated Action and Uninstall script messages to match the Sun Network Manager branding
+- Redesigned the module installer banner for Sun Network Manager (SNM) with clean 42-column alignment, auto-detected root manager, and device/kernel summary.
+- Updated Action and Uninstall script messages to match the Sun Network Manager branding.
 
 ## v3.2.2
 
-### What's new
+### Changed
 
-- Unified thermal bar and indicator colors cleanly across Light, Dark, and AMOLED themes without harsh outlines or muddy text
-- Calibrated 4-tier temperature thresholds for battery, CPU, GPU, and Wi-Fi to match modern flagship chips
-- Finished Sun Network Manager branding in the top bar, config export filenames, and Vietnamese labels
+- Unified thermal bar and indicator colors cleanly across Light, Dark, and AMOLED themes without harsh outlines or muddy text.
+- Calibrated 4-tier temperature thresholds for battery, CPU, GPU, and Wi-Fi to match modern flagship chips.
+- Finished Sun Network Manager branding in the top bar, config export filenames, and Vietnamese labels.
 
 ## v3.2.1
 
-### Branding
-- Rebranded to **Sun Network Manager (SNM)** (compact `SNM` launcher label; preserved `vn.sunw.tcpoptimizer` and module `id` for seamless in-place upgrades).
-- Replaced launcher icon with a 3-layer Liquid Glass VectorDrawable Adaptive Icon (`mipmap-anydpi`) tailored for HyperOS 4 and Android 17 Monochrome Themed Icons.
-- Added a `1280×640` (`2:1`) `banner.webp` for KernelSU Next and compatible module managers.
+### Added
+
+- Added a `1280×640` (`2:1`) module banner for KernelSU Next and compatible module managers.
+
+### Changed
+
+- Rebranded to **Sun Network Manager (SNM)** with a compact `SNM` launcher label while preserving package and module IDs for seamless in-place upgrades.
+- Replaced the launcher icon with a 3-layer Liquid Glass adaptive icon tailored for HyperOS 4 and Android 17 Monochrome Themed Icons.
 
 ## v3.2.0
 
-### What's new
+### Changed
 
-**Readable, swipeable notices**
-Toast banners now block background text bleed, tint their status dot for success, warnings, and errors, and can be swiped down to dismiss.
-
-**Specific error messages**
-Offline daemon states, pending reboots, and invalid config fields now tell you what went wrong instead of showing a generic failure.
-
-### Improved
-
-- Unified button sizing, borders, and disabled states across every screen and theme
-- Dialog headers keep the close button aligned on multi-line titles and move above the keyboard when typing
-- Hardware info falls back to Android's SoC name when daemon telemetry is blank
-- Copy confirmation in the Support dialog now tints the entire button green
+- Redesigned toast notices to block background text bleed, tint their status dot for success, warnings, and errors, and dismiss on swipe down.
+- Replaced generic failures with specific error messages for offline daemon states, pending reboots, and invalid configuration fields.
+- Unified button sizing, borders, and disabled states across every screen and theme.
+- Kept dialog close buttons aligned on multi-line titles and shifted dialogs above the keyboard while typing.
+- Added Android SoC name fallback in the hardware card when daemon telemetry is blank, and tinted the Support copy button green on confirmation.
 
 ### Fixed
 
-- Autonomous TSQ guard didn't run on network switches while the screen was off
-- Switching networks or losing a route could leave CWND/RWND values on the previous routing table
-- Route rollback could target the wrong entry when a duplicate default route appeared
-- A failed daemon startup left the boot-primed default Qdisc unrestored
-- Mobile interfaces with explicit MQ queues could overwrite Wi-Fi's default Qdisc
-- Rejected reapply or resume configs could clear an active restore request
-- Bufferbloat tests could stay stuck on "Running" if the worker exited early, or reject valid HTTP headers with trailing spaces
-- Rapid taps on the battery thermal controls could flicker back to an older value
-- Importing or recovering a config could leave the header stuck on "Applying…"
-- Backgrounding the app flickered app icons and showed a false "Route changed" banner in Tools
-
-**Download:** Flash `TCP-Optimizer-Pro-v3.2.0-KSU.zip` in KernelSU or Magisk (installs the Companion app automatically). Use `TCP-Optimizer-Pro-v3.2.0-Companion.apk` only if you need to reinstall the app on its own.
+- Autonomous TSQ guard did not run on network switches while the screen was off.
+- Switching networks or losing a route could leave CWND/RWND values on the previous routing table.
+- Route rollback could target the wrong entry when a duplicate default route appeared.
+- A failed daemon startup left the boot-primed default Qdisc unrestored.
+- Mobile interfaces with explicit MQ queues could overwrite Wi-Fi's default Qdisc.
+- Rejected reapply or resume configs could clear an active restore request.
+- Bufferbloat tests could stay stuck on "Running" if the worker exited early, or reject valid HTTP headers with trailing spaces.
+- Rapid taps on the battery thermal controls could flicker back to an older value.
+- Importing or recovering a config could leave the header stuck on "Applying…".
+- Backgrounding the app flickered app icons and showed a false "Route changed" banner in Tools.
 
 ## v3.1.0
 
-### What's new
+### Changed
 
-**Cleaner mode bar**
-Replaced the text mode buttons on Home with a compact icon bar and a single-line active mode badge that also shows the resolved Auto sub-mode.
-
-**Readable dialogs & SoC names**
-Dialogs now use a frosted top-right close button and an anti-bleed layer so background text never shows through. The Home hardware card resolves commercial SoC names (Snapdragon, Dimensity, Exynos, Tensor, Kirin) offline while keeping raw IDs in diagnostic exports.
-
-### Improved
-
-- Polished Vietnamese labels across operating modes, hardware/network cards, and A/B loss deltas
-- Tools A/B comparison now resets its baseline automatically when you switch test type, target, or network, and shows `speed.cloudflare.com` as the default load placeholder
+- Replaced the text mode buttons on Home with a compact icon bar and a single-line active mode badge showing the resolved Auto sub-mode.
+- Updated dialogs with a frosted top-right close button and an anti-bleed layer so background text never shows through.
+- Resolved commercial SoC names (Snapdragon, Dimensity, Exynos, Tensor, Kirin) offline on Home while keeping raw IDs in diagnostic exports.
+- Polished Vietnamese labels across operating modes, hardware/network cards, and A/B loss deltas.
+- Reset Tools A/B comparison baseline automatically when switching test type, target, or network, using `speed.cloudflare.com` as the default load placeholder.
 
 ## v3.0.0
 
-### What's new
+### Added
 
-**Native Companion app**
-Rebuilt the app from scratch in Jetpack Compose over a local Unix socket and 16 KiB-aligned JNI bridge.
+- Rebuilt the Companion app from scratch in Jetpack Compose over a local Unix socket and 16 KiB-aligned JNI bridge.
 
-### Improved
+### Changed
 
-- Switched TCP and Qdisc labels to raw kernel names (`bbr3`, `fq`, `fq_codel`, `cake`), ranked by priority, and added a missing-module section in Kernel Reference
-- Cut glass rendering to a single shader pass, defaulted to static Soft Wash (0 Hz), and paused animated backdrops when hidden or covered
-- Reduced idle CPU and storage writes by scoping UI updates, skipping unchanged background status writes, and speeding up kernel capability checks
-- Shared TSQ conflict backoff across Auto mode switches and refined `cake` handling on Driver MQ
+- Switched TCP and Qdisc labels to raw kernel names (`bbr3`, `fq`, `fq_codel`, `cake`), ranked by priority, and added a missing-module section in Kernel Reference.
+- Cut glass rendering to a single shader pass, defaulted to static Soft Wash (0 Hz), and paused animated backdrops when hidden or covered.
+- Reduced idle CPU and storage writes by scoping UI updates, skipping unchanged background status writes, and speeding up kernel capability checks.
+- Shared TSQ conflict backoff across Auto mode switches and refined `cake` handling on Driver MQ.
 
 ### Fixed
 
-- Companion could stall after an upgrade on encrypted (FBE) devices until storage unlocked
-- Closing the app right after launch could hang a queued request
-- Unknown battery temperatures showed a misleading green badge
-- Improved Xiaomi AOD detection and stopped caching missed foreground app lookups
+- Companion could stall after an upgrade on encrypted (FBE) devices until storage unlocked.
+- Closing the app right after launch could hang a queued request.
+- Unknown battery temperatures showed a misleading green badge.
+- Improved Xiaomi AOD detection and stopped caching missed foreground app lookups.
 
 ## v2.7.10
 

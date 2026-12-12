@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.6.0
+
+### Added
+
+- Live Home throughput sparkline and delta TCP retransmission rate badge sampled only while the Companion app is open and the screen is on.
+- Optional IPv4 TTL override (1-255 with quick presets and custom input) that snapshots the ROM boot default and restores it automatically on disable, pause, or uninstall.
+- Handover-only VoWiFi registration guard with live status indicator to protect active Wi-Fi calling sessions without idle polling.
+- Optional Gaming Wi-Fi low-latency framework mode with journal-backed automatic release when leaving games, turning off the screen, pausing, or disconnecting.
+
+### Fixed
+
+- Eliminated redundant kernel SNMP reads in Wi-Fi signal guard and added native DNS Race verification to CI.
+- Prevented a daemon control-loop livelock and premature status publication while waiting on Wi-Fi framework checks during resume and startup.
+- Resolved Android 8-12 backdrop crossfade stalls under reduced motion, removed per-frame gradient allocations in segmented controls, and guarded Diagnostics actions against same-frame double taps.
+
 ## v3.5.2
 
 ### Changed

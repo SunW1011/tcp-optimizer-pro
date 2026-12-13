@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.8.0
+
+### Experience
+
+- Refined Home screen spacing, unified device metadata, and converted TCP parameters into a compact grid.
+- Balanced the Activity Log header and filter bar, and localized all runtime activity and error entries in English and Vietnamese.
+- Moved long inline notices into compact info dialogs, rebalanced System settings, and polished wording across both languages.
+- Updated the Vietnamese README to match the concise English guide.
+
+### Fixes
+
+- Stabilized Weak Signal Guard recovery hysteresis and preserved guard state across same-interface route updates to prevent log flapping.
+
 ## v3.7.0
 
 ### Performance

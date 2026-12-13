@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.6.2
+
+### Fixed
+
+- Eliminated faint rectangular halo artifacts around rounded Liquid Glass cards, pills, and circular buttons by masking exterior AGSL SDF fragments, using rounded draws, and consolidating shadow clipping into a single RenderNode
+- Added Qualcomm SDE DSI connector panel_power_state detection in sysfs display probes, resolving Layer 5 OLED/panel compatibility warnings on Snapdragon/HyperOS devices (16/16)
+- Re-checked module disable/remove markers after acquiring the startup daemon lock to prevent boot Qdisc priming after disable
+- Stacked long and IPv6 route addresses in Diagnostics to prevent label truncation and cramped wrapping, and guarded Debug Log clear confirmation against same-frame double-taps
+
 ## v3.6.1
 
 ### Changed

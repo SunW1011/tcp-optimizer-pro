@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.6.3
+
+### Fixed
+
+- Replaced wide inner glass halo and detached double-border rings in GLASS_LIGHT with crisp 1.2–2.0 dp directional specular rim optics and finer 0.75–0.9 dp hairline borders
+- Removed Android hardware elevation shadow bleed on non-floating translucent Liquid Glass cards, chips, segmented controls, and circular buttons while keeping subtle shadows for floating overlays
+
 ## v3.6.2
 
 ### Fixed

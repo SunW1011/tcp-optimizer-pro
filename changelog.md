@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.6.1
+
+### Changed
+
+- Refined Liquid Glass surfaces across Dark, Light, and AMOLED modes with translucent glass cards, softer concentric corners (24/28/16/14 dp), lighter bottom dock, and improved bottom scroll insets
+
+### Fixed
+
+- Exposed all kernel-available TCP congestion control algorithms (including bic and htcp) in daemon capabilities and Settings picker while preserving curated Auto priority
+- Prevented Auto-Tune from benchmarking or scoring unsupported qdiscs when the kernel rejects replacement with errno 95 (EOPNOTSUPP)
+- Fixed Control D DNS Latency Race probes by targeting official DoT endpoint 76.76.2.11:853 and unified Cloudflare display hostname to one.one.one.one
+- Added minimum 32-segment sample guard for TCP retransmit reporting and low-traffic UI state to prevent false high-loss alerts while idle
+- Fixed Benchmark History A/B comparison auto-scroll and type matching, Debug Log Apply/System filters, DoT automatic ISP guidance banner, Donate BEP20 layout clipping, and installed app icons in mode filter tabs
+
 ## v3.6.0
 
 ### Added

@@ -1,34 +1,51 @@
 # Changelog
 
+## v3.7.0
+
+### Performance
+
+- Reduced background processing during routine status checks and Companion replies.
+
+### Experience
+
+- Redesigned settings rows with compact inline info cues and clearer explanations across English and Vietnamese.
+- Upgraded all four Liquid Glass backdrops across Dark, Light, and AMOLED themes while keeping 0 Hz idle behavior.
+- Added live mode switches, Wi-Fi profile changes, guard transitions, and kernel apply results to the Activity Log.
+
+### Fixes
+
+- Stabilized low-traffic TCP retransmit status on the Home screen.
+- Preserved underlying errors on route lookup failures and reported daemon event-loop and boot-time queue priming failures.
+
 ## v3.6.3
 
-### Fixed
+### Fixes
 
-- Replaced wide inner glass halo and detached double-border rings in GLASS_LIGHT with crisp 1.2–2.0 dp directional specular rim optics and finer 0.75–0.9 dp hairline borders
-- Removed Android hardware elevation shadow bleed on non-floating translucent Liquid Glass cards, chips, segmented controls, and circular buttons while keeping subtle shadows for floating overlays
+- Cleaned up Liquid Glass borders and removed stray shadows on translucent controls.
 
 ## v3.6.2
 
-### Fixed
+### Experience
 
-- Eliminated faint rectangular halo artifacts around rounded Liquid Glass cards, pills, and circular buttons by masking exterior AGSL SDF fragments, using rounded draws, and consolidating shadow clipping into a single RenderNode
-- Added Qualcomm SDE DSI connector panel_power_state detection in sysfs display probes, resolving Layer 5 OLED/panel compatibility warnings on Snapdragon/HyperOS devices (16/16)
-- Re-checked module disable/remove markers after acquiring the startup daemon lock to prevent boot Qdisc priming after disable
-- Stacked long and IPv6 route addresses in Diagnostics to prevent label truncation and cramped wrapping, and guarded Debug Log clear confirmation against same-frame double-taps
+- Improved the readability of long addresses in Diagnostics and made the log-clear confirmation safer.
+
+### Fixes
+
+- Improved display detection on Qualcomm devices and prevented queue priming while disabling the module.
+- Removed faint halos around Liquid Glass controls.
 
 ## v3.6.1
 
-### Changed
+### Experience
 
-- Refined Liquid Glass surfaces across Dark, Light, and AMOLED modes with translucent glass cards, softer concentric corners (24/28/16/14 dp), lighter bottom dock, and improved bottom scroll insets
+- Refined Liquid Glass surfaces and exposed more kernel-supported TCP algorithms in Settings.
 
-### Fixed
+### Fixes
 
-- Exposed all kernel-available TCP congestion control algorithms (including bic and htcp) in daemon capabilities and Settings picker while preserving curated Auto priority
-- Prevented Auto-Tune from benchmarking or scoring unsupported qdiscs when the kernel rejects replacement with errno 95 (EOPNOTSUPP)
-- Fixed Control D DNS Latency Race probes by targeting official DoT endpoint 76.76.2.11:853 and unified Cloudflare display hostname to one.one.one.one
-- Added minimum 32-segment sample guard for TCP retransmit reporting and low-traffic UI state to prevent false high-loss alerts while idle
-- Fixed Benchmark History A/B comparison auto-scroll and type matching, Debug Log Apply/System filters, DoT automatic ISP guidance banner, Donate BEP20 layout clipping, and installed app icons in mode filter tabs
+- Skipped unsupported queue disciplines in Auto-Tune, corrected DNS Race endpoints, and avoided misleading loss readings during light traffic.
+
+<details>
+<summary>Earlier releases</summary>
 
 ## v3.6.0
 
@@ -489,3 +506,5 @@
 ## v1.6.1
 
 - Shipped the C11 Netlink daemon with 16 KiB ARM64 alignment, refined EN/VI UI, and fixed diagnostic exports
+
+</details>

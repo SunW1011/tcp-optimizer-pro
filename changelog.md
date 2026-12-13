@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.9.0
+
+### Highlights
+- **Stable Signal Guard:** Preserves weak-signal protection across Auto-to-Eco and screen-off transitions, resets stale retransmit deltas on interface switches, and adds a 4-second post-recovery guard against single-sample loss retriggers while keeping 0 Hz idle.
+- **TCP, Qdisc & Route Reliability:** Fixes false `errno 95` on already-matching protected Qdiscs, unifies Qdisc cache and option readback verification, preserves `errno` on boot priming and `default_cc` reads, defers Qdisc option reconciliation under VPN, surfaces standby transport Qdisc when unambiguous, restores `tcp_retries2` above ROM ceilings, retries failed IP TTL boot snapshots with drift detection, and clears stale secondary-family CWND errors.
+- **Unified Interface & Kernel Reference:** Moves all floating section titles inside cards, standardizes `24.dp` card corners, concentric dialog/preset radii, and circular standalone icon buttons, fixes multi-line `(i)` touch targeting, eliminates `Kernel Reference` scroll clipping and repetitive `Available` badges, upgrades small captions across all screens, and syncs standby/Qdisc lock states with the daemon.
+
 ## v3.8.0
 
 ### Experience

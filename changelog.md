@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.9.3
+
+### Changed
+
+- Restored symmetric vertical glass lighting and v3.8.0 concentric geometry (24 dp cards / 12 dp inset / 12 dp nested tiles), aligned all header controls to zero pixel drift across every screen, added snapped zero-stub filter chip layout, stabilized quick profile row heights, and decoded Wi-Fi 4/5/6/6E/7 generation directly from nl80211 station rates.
+
+### Fixed
+
+- Raised TCP retransmission sample floors in both daemon (128 outbound segments) and Companion (8 KiB/s TX / 32 KiB/s total) to eliminate low-traffic false loss alerts, hardened strong-link Wi-Fi Signal Guard against minor RX drop bursts, and fixed disabled glass button alpha tinting.
+
 ## v3.9.2
 
 ### Changed

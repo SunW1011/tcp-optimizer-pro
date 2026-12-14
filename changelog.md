@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.9.2
+
+### Changed
+
+- Rebuilt Companion geometry tokens in LiquidTheme for exact concentric corners (22 dp cards / 14 dp inset / 8 dp inner tiles and controls), unified 0.75 dp hairlines, compact floating bottom dock, slim concentric LiquidSwitch, top scroll edge fade, uniform 2x2 grids, and edge-to-edge filter chips.
+
+### Fixed
+
+- Excluded Qualcomm IPA control links (rmnet_ipa*) from test_backend.sh Qdisc inventory checks after live verification on Xiaomi 15 Ultra, aligned Diagnostics scroll tests, and added vertical dividers to connection address columns.
+
 ## v3.9.1
 
 ### Changed

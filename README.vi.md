@@ -28,4 +28,6 @@ Sun Network Manager tinh chỉnh TCP trên thiết bị Android đã root. Ứng
 
 Vào **Công cụ → Nhật ký** để xem các lần đổi chế độ, hoạt động bảo vệ và kết quả áp dụng thiết lập gần đây. Mục **Chẩn đoán** cho biết cấu hình hiện tại và các thiết lập trong nhân hệ điều hành. Bật nhật ký gỡ lỗi khi cần xem chi tiết hoạt động của daemon.
 
+Trong shell có quyền root trên thiết bị, chạy `sh test_backend.sh --read-only` để đối chiếu danh sách Qdisc của daemon với thiết bị. Giao diện điều khiển Qualcomm IPA như `rmnet_ipa0` nằm ngoài phạm vi quản lý.
+
 Khi báo lỗi, hãy gửi phiên bản module, mẫu máy, phiên bản Android và nhân hệ điều hành, kèm báo cáo chẩn đoán đã xuất. [Báo lỗi trên GitHub](https://github.com/SunW1011/tcp-optimizer-pro/issues)

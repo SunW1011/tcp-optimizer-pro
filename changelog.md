@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.0.0
+
+### Added
+
+- Rebuild Companion UX/UI on a 3-layer responsive Design System (ScreenLayoutSpec, AppScreenFrame, UiPrimitives) with 4 breakpoints and 8dp/4dp layout grid
+
+### Changed
+
+- Separate Liquid Glass layers (CONTENT, CONTROL, CHROME) with <=2 container depths, Edge-to-Edge WindowInsets, dynamic Floating Dock clearance, and 48dp touch targets with 8dp separation
+
+### Fixed
+
+- Eliminate ad-hoc screen paddings, ChoicePills last-chip scroll drift, and badged setting row truncation at 1.30x font scale
+
 ## v3.9.3
 
 ### Changed

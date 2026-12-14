@@ -2,14 +2,14 @@
 
 # Sun Network Manager
 
-Sun Network Manager tunes TCP on rooted Android devices and shows which settings the kernel applied. It can adapt to the connection and restore the device's original settings when you pause, disable, or uninstall the module.
+Sun Network Manager tunes TCP on rooted Android devices. The Companion app shows the settings read back from the kernel. Pausing, disabling, or uninstalling the module restores the settings the module changed. If Android or another tool changed a setting in the meantime, the module can leave that value in place and report a conflict.
 
 ## What you can do
 
 - Choose automatic tuning or a mode for gaming, streaming, or saving power.
 - Set TCP congestion control, packet queues, and initial TCP windows for Wi-Fi and mobile data. Save overrides for individual Wi-Fi networks.
-- Ease tuning when the device runs hot, the battery is low, or the signal is weak.
-- Check latency, bufferbloat, and Private DNS response times. Export your settings for backup.
+- Ease tuning when the device runs hot, the battery is low, or the signal is weak. Optional background Auto tuning runs while the screen is on.
+- Check latency, bufferbloat, and Private DNS response times. Export or restore a configuration backup.
 
 ## Requirements
 
@@ -19,8 +19,8 @@ Sun Network Manager tunes TCP on rooted Android devices and shows which settings
 ## Install
 
 1. Download the module ZIP and verify its checksum against `SHA256SUMS` from the same release.
-2. Flash the ZIP in KernelSU or Magisk, then reboot. The Companion app installs automatically.
-3. Use the module's **Action** button to open Companion or retry installation.
+2. Install the ZIP in KernelSU or Magisk, then reboot. The module attempts to install Companion after boot.
+3. Use the module's **Action** button to retry installation and open Companion.
 
 [Download the latest release](https://github.com/SunW1011/tcp-optimizer-pro/releases/latest)
 

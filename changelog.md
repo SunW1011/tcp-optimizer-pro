@@ -1,66 +1,82 @@
 # Changelog
 
+## v3.9.1
+
+### Changed
+
+- Refined Light and Dark Liquid Glass surfaces, expanded the floating bottom dock with equal-width slots and scrim backing, harmonized card header spacing, and aligned documentation, changelog, and skill guides.
+
+### Fixed
+
+- Bounded Signal Guard recovery polling while Companion is open, reported restored scene state during pause, separated RX/TX drop reset detection, rolled back boot-primed Qdisc when disable or remove markers exist, verified Companion APK bytes on install, and hid standby low-latency badges when disabled.
+
 ## v3.9.0
 
-### Highlights
-- **Stable Signal Guard:** Preserves weak-signal protection across Auto-to-Eco and screen-off transitions, resets stale retransmit deltas on interface switches, and adds a 4-second post-recovery guard against single-sample loss retriggers while keeping 0 Hz idle.
-- **TCP, Qdisc & Route Reliability:** Fixes false `errno 95` on already-matching protected Qdiscs, unifies Qdisc cache and option readback verification, preserves `errno` on boot priming and `default_cc` reads, defers Qdisc option reconciliation under VPN, surfaces standby transport Qdisc when unambiguous, restores `tcp_retries2` above ROM ceilings, retries failed IP TTL boot snapshots with drift detection, and clears stale secondary-family CWND errors.
-- **Unified Interface & Kernel Reference:** Moves all floating section titles inside cards, standardizes `24.dp` card corners, concentric dialog/preset radii, and circular standalone icon buttons, fixes multi-line `(i)` touch targeting, eliminates `Kernel Reference` scroll clipping and repetitive `Available` badges, upgrades small captions across all screens, and syncs standby/Qdisc lock states with the daemon.
+### Changed
+
+- Moved section titles into their cards, aligned card and dialog corners, and made multiline information buttons easier to tap.
+- Improved caption readability and clarified standby and locked queue states.
+
+### Fixed
+
+- Preserved Signal Guard protection when Auto drops to Eco or the screen turns off. Cleared old retransmission samples on interface changes and prevented a single loss sample from immediately reactivating protection after recovery.
+- Corrected readback when protected queues already match, when an advanced queue option differs, and when a standby interface has an identifiable queue.
+- Deferred queue changes under VPN, preserved kernel errors in diagnostics, and cleared obsolete IPv6 window errors when the active path changed.
+- Restored the original TCP retry limit when a new limit exceeds it. Retried reading the original IPv4 TTL after a failed boot read and reported subsequent TTL drift.
+- Fixed clipped scrolling and repeated availability labels in Kernel Reference.
 
 ## v3.8.0
 
-### Experience
+### Changed
 
 - Refined Home screen spacing, unified device metadata, and converted TCP parameters into a compact grid.
 - Balanced the Activity Log header and filter bar, and localized all runtime activity and error entries in English and Vietnamese.
 - Moved long inline notices into compact info dialogs, rebalanced System settings, and polished wording across both languages.
 - Updated the Vietnamese README to match the concise English guide.
 
-### Fixes
+### Fixed
 
 - Stabilized Weak Signal Guard recovery hysteresis and preserved guard state across same-interface route updates to prevent log flapping.
 
 ## v3.7.0
 
-### Performance
+### Changed
 
 - Reduced background processing during routine status checks and Companion replies.
-
-### Experience
 
 - Redesigned settings rows with compact inline info cues and clearer explanations across English and Vietnamese.
 - Upgraded all four Liquid Glass backdrops across Dark, Light, and AMOLED themes while keeping 0 Hz idle behavior.
 - Added live mode switches, Wi-Fi profile changes, guard transitions, and kernel apply results to the Activity Log.
 
-### Fixes
+### Fixed
 
 - Stabilized low-traffic TCP retransmit status on the Home screen.
 - Preserved underlying errors on route lookup failures and reported daemon event-loop and boot-time queue priming failures.
 
 ## v3.6.3
 
-### Fixes
+### Fixed
 
 - Cleaned up Liquid Glass borders and removed stray shadows on translucent controls.
 
 ## v3.6.2
 
-### Experience
+### Changed
 
 - Improved the readability of long addresses in Diagnostics and made the log-clear confirmation safer.
 
-### Fixes
+### Fixed
 
 - Improved display detection on Qualcomm devices and prevented queue priming while disabling the module.
 - Removed faint halos around Liquid Glass controls.
 
 ## v3.6.1
 
-### Experience
+### Changed
 
 - Refined Liquid Glass surfaces and exposed more kernel-supported TCP algorithms in Settings.
 
-### Fixes
+### Fixed
 
 - Skipped unsupported queue disciplines in Auto-Tune, corrected DNS Race endpoints, and avoided misleading loss readings during light traffic.
 
@@ -78,7 +94,7 @@
 
 ### Fixed
 
-- Eliminated redundant kernel SNMP reads in Wi-Fi signal guard and added native DNS Race verification to CI.
+- Reduced the kernel counter reads needed by Wi-Fi Signal Guard.
 - Prevented a daemon control-loop livelock and premature status publication while waiting on Wi-Fi framework checks during resume and startup.
 - Resolved Android 8-12 backdrop crossfade stalls under reduced motion, removed per-frame gradient allocations in segmented controls, and guarded Diagnostics actions against same-frame double taps.
 
@@ -319,7 +335,7 @@
 
 - Restored original network settings right away when the module is disabled or marked for removal
 - Scoped Qdisc updates and Dual Wi-Fi rollback strictly to module-owned routes and interfaces
-- Fixed pending Wi-Fi lease recovery, thermal hysteresis on read errors or 0 °C readings, CWND cleanup on restart, and stuck bridge requests
+- Fixed pending Wi-Fi lease recovery, thermal hysteresis on read errors or 0°C readings, CWND cleanup on restart, and stuck bridge requests
 
 ## v2.7.7
 
@@ -368,7 +384,7 @@
 
 ## v2.6.2
 
-- Background Auto now backs off from 2s → 5s → 15s when idle and uses tmpfs locks instead of flash
+- Background Auto now backs off from 2 to 5 to 15 seconds as the connection stabilizes and uses tmpfs locks instead of flash
 - Improved theme contrast and touch targets, fixed profile takeover when CWND is on, and stopped rescanning missing skin sensors
 
 ## v2.6.1
@@ -424,12 +440,12 @@
 
 ## v2.3.1
 
-- Added a 0.5 °C battery thermal bar with presets and redesigned Home with a 2×2 TCP metrics grid
+- Added a 0.5°C battery thermal bar with presets and redesigned Home with a 2×2 TCP metrics grid
 - Ranked TCP/Qdisc pickers, disabled incompatible MQ options, and loaded real app labels
 
 ## v2.3.0
 
-- Added VPN protection for initial TCP windows (pauses while connected, resumes 5s after disconnect)
+- Added VPN protection for initial TCP windows (pauses while connected, resumes 5 seconds after disconnect)
 - Fixed narrow-screen TSQ wrapping and missing app icons on first load
 
 ## v2.2.6
@@ -452,7 +468,7 @@
 
 ## v2.2.2
 
-- Added Dual Wi-Fi protection (restores Wi-Fi CWND, pauses Gaming Wi-Fi lease, resumes after 15s on single Wi-Fi)
+- Added Dual Wi-Fi protection (restores Wi-Fi CWND, pauses Gaming Wi-Fi lease, resumes after 15 seconds on single Wi-Fi)
 
 ## v2.2.1
 
@@ -466,7 +482,7 @@
 
 ## v2.1.2
 
-- Fixed Driver MQ reboot notices, 15s mobile radio refreshes, loss-capped Bufferbloat grades, and skipping DoT on local DNS
+- Fixed Driver MQ reboot notices, 15-second mobile radio refreshes, loss-capped Bufferbloat grades, and skipping DoT on local DNS
 
 ## v2.1.1
 

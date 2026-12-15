@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.0.1
+
+### Changed
+
+- Eliminated cold-start blue backdrop flash with a neutral obsidian-slate fallback and cached last operating mode and thermal state until daemon telemetry connects.
+- Unified titled card headers to a consistent 48dp band without header dividers, softened row dividers to symmetric 0.5dp hairlines, and unified Home metrics as borderless tonal tiles.
+- Slimmed `ScreenSegments` controls, scaled floating dock width proportionally across screen widths with stronger scrim backing, and reinforced Light theme system bar contrast.
+
 ## v4.0.0
 
 ### Added

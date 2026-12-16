@@ -9,7 +9,7 @@ Sun Network Manager tinh chỉnh TCP trên thiết bị Android đã root. Ứng
 - Chọn chế độ Tự động hoặc chế độ dành cho chơi game, phát trực tuyến hay tiết kiệm pin.
 - Chọn thuật toán TCP, hàng đợi gói tin và cửa sổ khởi tạo TCP cho Wi-Fi và mạng di động. Bạn có thể lưu thiết lập riêng cho từng mạng Wi-Fi.
 - Giảm mức tinh chỉnh khi máy nóng, pin yếu hoặc sóng yếu. Nếu bật tùy chọn Tự động chạy nền, tính năng này hoạt động khi màn hình bật.
-- Đo độ trễ, kiểm tra độ trễ khi mạng chịu tải và đo thời gian phản hồi của DNS riêng. Xuất hoặc khôi phục bản sao lưu cấu hình.
+- Đo độ trễ khi mạng rảnh và khi chịu tải. Phép so sánh máy chủ DNS đo thời gian kết nối TCP trên cổng 853, không tính bước bắt tay TLS hay truy vấn DNS. Xuất hoặc khôi phục bản sao lưu cấu hình.
 
 ## Yêu cầu
 
@@ -28,6 +28,6 @@ Sun Network Manager tinh chỉnh TCP trên thiết bị Android đã root. Ứng
 
 Vào **Công cụ → Nhật ký** để xem các lần đổi chế độ, hoạt động bảo vệ và kết quả áp dụng thiết lập gần đây. Mục **Chẩn đoán** cho biết cấu hình hiện tại và các thiết lập trong nhân hệ điều hành. Bật nhật ký gỡ lỗi khi cần xem chi tiết hoạt động của daemon.
 
-Trong shell có quyền root trên thiết bị, chạy `sh test_backend.sh --read-only` để đối chiếu danh sách Qdisc của daemon với thiết bị. Giao diện điều khiển Qualcomm IPA như `rmnet_ipa0` nằm ngoài phạm vi quản lý.
+Trong shell có quyền root trên thiết bị, đối chiếu kết quả của `cat /dev/.tcp_optimizer/status.json` và `tc qdisc show` trên giao diện mạng đang dùng. Giao diện điều khiển Qualcomm IPA như `rmnet_ipa0` nằm ngoài phạm vi quản lý.
 
 Khi báo lỗi, hãy gửi phiên bản module, mẫu máy, phiên bản Android và nhân hệ điều hành, kèm báo cáo chẩn đoán đã xuất. [Báo lỗi trên GitHub](https://github.com/SunW1011/tcp-optimizer-pro/issues)

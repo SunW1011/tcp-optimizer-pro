@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.0.2
+
+### Changed
+
+- Preserve specific DoT probe failure reasons, unify discovered kernel TCP algorithm names across picker and diagnostics export, clarify DNS Race as TCP/853 connection latency, and harden CI release signing, contract scope, metadata, English release-note and VM checkpoint gates
+
+### Fixed
+
+- Guard Companion APK uninstallation with verified ownership and signer checks, preserve saved settings on transient missing kernel TCP algorithms, bound daemon child reaping and screen-off IPC recovery, propagate JNI listener startup failures, track live subscription readiness with stale-state handling, discard mixed-route DNS Race samples, and unify safe bottom insets
+
 ## v4.0.1
 
 ### Changed

@@ -13,6 +13,7 @@ Sun Network Manager tinh chỉnh TCP trên thiết bị Android đã root. Ứng
 
 ## Yêu cầu
 
+- Dùng ứng dụng đồng hành trong tài khoản chủ sở hữu Android (người dùng 0). Không hỗ trợ tài khoản phụ hay hồ sơ công việc.
 - Thiết bị ARM64 đã root, chạy Android 8.0 trở lên.
 - KernelSU hoặc Magisk. Các tùy chọn TCP và hàng đợi phụ thuộc vào nhân hệ điều hành của máy.
 

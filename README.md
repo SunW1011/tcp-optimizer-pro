@@ -13,6 +13,7 @@ Sun Network Manager tunes TCP on rooted Android devices. The Companion app shows
 
 ## Requirements
 
+- Use Companion from the Android owner account (user 0). Secondary users and work profiles are unsupported.
 - Rooted ARM64 device running Android 8.0 or later.
 - KernelSU or Magisk. Available TCP and queue options depend on your kernel.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.1.0
+- **Full Audit Remediation (91/91 Findings):** Resolved all High, Medium, and Low findings across the native C daemon, JNI/IPC bridge, shell installer/radio hooks, Android Companion App, and CI/release pipeline.
+- **Native Daemon & Kernel Integrity:** Hardened MQ leaf qdisc preflight/rollback, route metric ownership verification, Wi-Fi profile association and tethering guards, atomic config commit/reconciliation, and shutdown restoration reporting while preserving the 0 Hz idle invariant.
+- **Cross-Layer Reliability:** Fixed Auto Tune revision/recovery races, VPN trial isolation, Wi-Fi profile inheritance, Private DNS undo verification, Quick Settings tile apply/restore status accuracy, and stale log/state invalidation.
+- **Companion App UX/UI Refresh:** Improved typography and contrast, grouped Tools into labeled sections, replaced native alert dialogs with GlassDialog structured import summaries, added a compact Reapply action in ModeBar, and expanded deterministic JVM UI contract tests (180/180 passing).
+- **Zero-Permission Release Enforcement:** Stripped implicit AndroidX dynamic-receiver permission from release builds and added automated `aapt2` zero-permission packaging checks.
+
 ## v4.0.2
 
 ### Changed

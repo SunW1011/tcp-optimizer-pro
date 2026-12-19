@@ -6,7 +6,7 @@ Sun Network Manager tinh chỉnh TCP trên thiết bị Android đã root. Ứng
 
 ## Bạn có thể làm gì?
 
-- Chọn chế độ Tự động hoặc chế độ dành cho chơi game, phát trực tuyến hay tiết kiệm pin.
+- Chọn Tự động, Chơi game, Tải nhanh, Video hoặc Tiết kiệm. Chế độ Tải nhanh dùng hàng đợi gửi TCP lớn hơn khi truyền tệp lớn.
 - Chọn thuật toán TCP, hàng đợi gói tin và cửa sổ khởi tạo TCP cho Wi-Fi và mạng di động. Bạn có thể lưu thiết lập riêng cho từng mạng Wi-Fi.
 - Giảm mức tinh chỉnh khi máy nóng, pin yếu hoặc sóng yếu. Nếu bật tùy chọn Tự động chạy nền, tính năng này hoạt động khi màn hình bật.
 - Đo độ trễ khi mạng rảnh và khi chịu tải. Phép so sánh máy chủ DNS đo thời gian kết nối TCP trên cổng 853, không tính bước bắt tay TLS hay truy vấn DNS. Xuất hoặc khôi phục bản sao lưu cấu hình.
@@ -24,6 +24,12 @@ Sun Network Manager tinh chỉnh TCP trên thiết bị Android đã root. Ứng
 3. Dùng nút **Action** của module để thử cài lại và mở ứng dụng đồng hành.
 
 [Tải bản phát hành mới nhất](https://github.com/SunW1011/tcp-optimizer-pro/releases/latest)
+
+## Giới hạn mạng và hoạt động khi máy rảnh
+
+- **VPN và Wi-Fi kép.** Khi VPN hoạt động, module hoãn thay đổi cửa sổ khởi tạo TCP (CWND/RWND). Khi cả hai kết nối Wi-Fi đều có tuyến mạng, module hoãn các thay đổi này trên Wi-Fi. Module có thể tiếp tục tinh chỉnh khi kết nối ổn định.
+- **MQ do trình điều khiển quản lý.** Trên một số thiết bị, trình điều khiển mạng quản lý cơ chế đa hàng đợi (MQ). Module giữ nguyên cấu hình hàng đợi gốc. Các hàng đợi bạn thấy có thể khác với lựa chọn của bạn.
+- **Khi máy đã ổn định và rảnh.** Khi ứng dụng đồng hành đã đóng, không có tác vụ lấy mẫu hay công việc đang chờ, daemon chỉ đợi sự kiện và không thăm dò định kỳ (0 Hz). Thay đổi mạng có thể đánh thức daemon. Chế độ Tự động chạy nền có thể lấy mẫu khi màn hình bật.
 
 ## Nhật ký và chẩn đoán
 

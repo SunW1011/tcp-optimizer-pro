@@ -1,10 +1,28 @@
 # Changelog
 
+## v4.2.1
+
+### Fixed
+
+- Fixed radio and DNS hook handling, daemon diagnostics, and IPC/socket stability across network transitions.
+- Fixed companion app state preservation, accessibility labels, list scrolling, and offline recovery prompts.
+- Fixed binary size units (KiB/MiB), low-latency status badges, and legacy configuration import compatibility.
+
+### Changed
+
+- Updated documentation and localized strings for Fast download mode, idle behavior, and Wi-Fi low-latency details.
+
 ## v4.2.0
-- **Flagship Sapphire & Liquid Glass Redesign:** Replaced muted slate-teal accents with high-contrast sapphire primary (`#0B57D0` Light / `#6DB6FF` Dark / `#78BEFF` AMOLED), distinct vivid accents for all five operating modes (including emerald Eco), stronger top specular glass rims, and gradient icon badges verified against WCAG AA across all six theme/style combinations.
-- **Sleek Flagship Typography & Wrapping:** Refined typography scale (`Destination 18sp`, `CardTitle 15.5sp`, `RowTitle 14.5sp`, `RowSubtitle 12.5sp`, `ButtonLabel 13.5sp`, `TechnicalMono 11.5sp`), tightened segmented controls (`34dp` visual capsule in a `48dp` touch target), and enforced single-line ellipsis for package IDs and hostnames.
-- **Home 1-Tap Mode Cockpit & Top Notice Slot:** Restored direct 1-tap mode selection on Home (full-width Auto card plus responsive 2x2 manual mode grid with live text-width measurement for localized labels), upgraded Live Traffic sparkline and tabular rate hierarchy, and moved transient notices into a dedicated top slot below the app bar so charts are never covered.
-- **Tools, Logs & Settings Polish:** Added tinted icon badges, localized subtitles, and live result pills to Measure rows, removed duplicate Cancel controls during Bufferbloat and Auto Tune runs, grouped Activity Log actions into a single pill capsule, and updated Settings controls and Import review dialogs to sapphire accents.
+
+### Changed
+
+- Restored one-tap mode selection on Home, with Auto above the four manual modes.
+- Moved notices below the app bar so they no longer cover traffic charts.
+- Grouped the activity log controls and added result summaries to the measurement list.
+
+### Fixed
+
+- Removed duplicate Cancel buttons during Bufferbloat and Auto Tune runs.
 
 ## v4.1.0
 - **Full Audit Remediation (91/91 Findings):** Resolved all High, Medium, and Low findings across the native C daemon, JNI/IPC bridge, shell installer/radio hooks, Android Companion App, and CI/release pipeline.

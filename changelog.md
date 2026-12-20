@@ -1,5 +1,12 @@
 # Changelog
 
+## v4.4.1
+
+- Home TopBar now displays `Sun Network Manager` and surfaces the live daemon `PID` inline on the status subtitle.
+- Refined the Home Operating Mode bar: removed the redundant Reapply button, aligned title and active-mode badge on a single non-wrapping row, and increased the 5-icon strip to `48.dp` height with `24.dp` icons.
+- Updated 2-column detail and metric grids (`UiMetricTileGrid`, `ToolsScreen`) so odd trailing tiles span full width with zero empty half-row voids.
+- Increased Liquid Glass translucency across Light (`0.64`), Dark (`0.62`), and AMOLED (`0.60`) content cards and inner tonal tiles while preserving `>= 4.5:1` contrast and solid Matte surfaces.
+- Slimmed `GlassToast` into a compact, airy translucent `CLEAR` glass pill (`300.dp` max width, `36.dp` visual height) floating cleanly above the dock.
 ## v4.4.0
 
 - Minimalist Liquid Glass UI overhaul: replaced rainbow pastel icon tiles with clean monochrome vector icons across Home, Tools, Diagnostics, and Settings (keeping real launcher icons exclusively on Apps).

@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.4.0
+
+- Minimalist Liquid Glass UI overhaul: replaced rainbow pastel icon tiles with clean monochrome vector icons across Home, Tools, Diagnostics, and Settings (keeping real launcher icons exclusively on Apps).
+- Unified control geometry via `UiControlTokens` (`34.dp` segments/chips, `40.dp` mode bar, `44.dp` flat-tonal capsule buttons) and moved confirmation dialog actions to a side-by-side 2-column horizontal row.
+- Restored the Home Operating Mode selector to a compact single-row 5-icon strip with the active mode badge inline on the header.
+- Balanced Live Traffic telemetry typography (`15.sp` `MetricHero`), calmed Light mode canvas/backdrops (`#F0F4FA`, removed neon magenta caustic and parallax rings), and anchored floating notices above the bottom dock so they never cover search fields or top segmented tabs.
 ## v4.3.0
 
 ### Changed

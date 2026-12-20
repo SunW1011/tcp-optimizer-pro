@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.3.0
+
+### Changed
+
+- Redesigned the companion app with a two-layer Liquid Glass and tactile Matte surface hierarchy, inset floating half-sheets with hardware backdrop blur on Android 12+, and spring-driven motion that settles to 0 Hz idle.
+- Upgraded the Live Traffic chart with distinct RX/TX series colors, dual gradient area fills, and subtle reference gridlines.
+- Added visual mini-previews and clearer backdrop differentiation to the Glass Backdrop picker, plus refreshed action controls across Home, Tools, and Diagnostics.
+
+### Fixed
+
+- Fixed pinned and assigned apps falling back to letter placeholders instead of loading real launcher icons on the Apps tab.
+- Fixed save and copy notices shifting page layouts by moving transient feedback into a floating overlay toast.
+- Fixed package ID truncation, inline info button spacing on toggle rows, duplicate close controls in Auto Tune, Apps header double padding, and binary KiB/MiB consistency in Diagnostics.
+
 ## v4.2.1
 
 ### Fixed

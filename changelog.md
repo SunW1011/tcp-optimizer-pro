@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.4.2
+
+- Enforced a strict monotonic type scale aligned with Material Design 3 and HyperOS 4 (`14.sp` `SegmentLabel` on segmented tabs and filter chips, `14.sp` `RowTitle`, `12.5.sp` `RowSubtitle`, `40.dp` M3 segmented track) and widened `SettingValueRow` title budgets to prevent cramped wraps.
+- Moved floating notices into a high-legibility Top-HUD pill centered in the TopBar safe band with smooth TopBar fade-yield, swipe-up dismiss, and concise non-truncating `EN`/`VI` toast copy.
+- Unified trailing metadata on `Tools -> Measure` to clean `MetricValue` + chevron (`SuperArrow` pattern), standardized monochrome `palette.secondary` row icons across Diagnostics/Apps/pickers, paired `Diagnostics` report actions horizontally via `PairedActionRow`, and laid out odd full-width detail tiles horizontally (`label` left, `value` right).
 ## v4.4.1
 
 - Home TopBar now displays `Sun Network Manager` and surfaces the live daemon `PID` inline on the status subtitle.

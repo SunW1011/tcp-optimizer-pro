@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.4.3
+
+- Unified 0.75dp hairline dividers across Light, Dark, and AMOLED themes with consistent leading-slot insets and subtle hairline framing for app icons.
+- Extended floating bottom dock scroll dissolution (72dp) and 4-stop scrim lead-in (20dp) with boosted dock chrome opacity to eliminate scrolled text bleed-through.
+- Refined top-anchored HUD toast auto-dismiss cadence with explicit close cue for error notices and blocked ghost touches on obstructed TopBar controls.
+- Aligned Apps card Rescan button directly with the primary title row and added concentric 4dp track inset (20dp inner radius) to the Home 5-mode selector.
+- Enforced concentric corner radii on backdrop previews and text fields, synced cold-start window backgrounds, improved narrow/large-font card resilience, and fixed Vietnamese catalog copy parity.
+
 ## v4.4.2
 
 - Enforced a strict monotonic type scale aligned with Material Design 3 and HyperOS 4 (`14.sp` `SegmentLabel` on segmented tabs and filter chips, `14.sp` `RowTitle`, `12.5.sp` `RowSubtitle`, `40.dp` M3 segmented track) and widened `SettingValueRow` title budgets to prevent cramped wraps.

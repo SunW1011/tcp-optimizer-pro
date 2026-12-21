@@ -1,77 +1,79 @@
 # Changelog
 
-All notable changes to Sun Network Manager are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-
 ## v4.5.2
 
 ### Added
-- Bounded `recent_apps` tracking (up to 12 MRU non-transient packages, zero heap allocation) and passive `0 Hz` rising-edge `network_insights` counters in `status.json`.
-- Auto-Tune goal presets (`Balanced`, `Gaming`, `Throughput`), automatic `Before -> After` Lab comparison cards, and 1-tap summary copy for Ping, Bufferbloat, and Auto-Tune.
-- 1-tap `Recent apps` rule assignment, per-SSID Auto-Tune save, inline Wi-Fi Detail Sheet profile editing with a queue topology badge, and Smart Private DNS (`Test & apply fastest` plus per-transport best history).
-- Diagnostics `Network health` card, Home actionable health banner, selective preset export/merge-import (with SSID anonymization and undo), and Activity Log quick filters (`All`, `Mode`, `Network`, `Errors`).
+- Auto-Tune goal presets (`Balanced`, `Gaming`, `Throughput`).
+- Automatic `Before -> After` result cards and 1-tap summary copy in Network Lab.
+- 1-tap `Recent apps` rule assignment and per-SSID save from Auto-Tune.
+- Inline Wi-Fi profile editing and queue topology badge in Wi-Fi Details.
+- Smart Private DNS (`Test & apply fastest`) with per-transport history.
+- Diagnostics `Network health` card and Home health banner.
+- Selective backup export/merge-import with optional SSID anonymization and undo.
+- Quick filters (`All`, `Mode`, `Network`, `Errors`) in Activity Log.
 
 ### Changed
-- Coalesced locked-idle `screen_off` and `aod` transitions in `DEEP_SLEEP` into a single `AOD_PULSE count=N` debug entry while preserving `0 Hz` idle (`epoll_wait == -1`).
-- Upgraded Quick Settings tile tap behavior (`Pause / Resume` or `Cycle modes` with pending-state awareness and atomic `Paused -> Auto` resume).
-- Rewrote English and Vietnamese UI copy across `en.json`, `vi.json`, and `strings.xml` (`852` UI keys, `64` dictionary entries), removing legacy mode labels and unnatural phrasing.
+- Coalesce locked-idle AOD pulses in debug logs while keeping `0 Hz` idle.
+- Add `Cycle modes` option and atomic resume to the Quick Settings tile.
+- Rewrite English and Vietnamese UI copy to remove legacy labels and stiff phrasing.
 
 ### Fixed
-- Reset foreground app log tracking on sleep entry so wake transitions no longer emit stale `previous=<app> current=unknown` entries.
-- Fixed hostname-only Private DNS undo in `probe_dot.c` to verify unchanged mode via readback instead of triggering rollback on mode write denial.
+- Clear stale foreground app state on sleep entry.
+- Verify unchanged mode on hostname-only Private DNS undo instead of rolling back.
 
 ## v4.5.1
 
 ### Changed
-- Resolved handle-zero driver-managed multi-queue (`mq`) interfaces with uniform verified `fq` leaves cleanly before priming and profile apply, preserving user config while clearing false `implicit_mq` errors and re-resolving on `NET_TC` queue changes.
-- Narrowed Companion Auto-Tune live qdisc trials to the verified leaf qdisc on driver-managed uniform `mq` interfaces while preserving all TCP congestion control candidates and re-evaluating across Wi-Fi/Mobile handovers and `primary_ifindex` changes.
-- Reduced foreground and display churn with broader transient overlay filtering, generalized 5-second foreground grace across 2s/5s/15s background schedules, 12-second display-pulse coalescing, and `guard_backoff` scoped strictly to external sysctl conflicts.
+- Resolve driver-managed `mq` interfaces with uniform `fq` leaves cleanly and clear false `implicit_mq` errors.
+- Limit Auto-Tune qdisc trials to the verified leaf on driver-managed `mq` interfaces.
+- Reduce foreground and display churn during transient overlays and brief screen wakes.
+- Scope conflict backoff strictly to real external sysctl overrides.
 
 ### Fixed
-- Hardened daemon lifecycle and persistence across all 17 backend audit items: bounded Wi-Fi low-latency release retries, one-shot `CLOCK_BOOTTIME` trial `timerfd`, staged atomic Private DNS undo receipts, generation-tagged VoWiFi/IMS roam invalidation, strict trial and radio-cache validation, atomic status/scene/log/export writes, deadline-bounded helper reaping, aligned Netlink scratch buffers, and locked boot/companion-install status handoffs.
+- Harden daemon timers, atomic file writes, Private DNS undo receipts, and VoWiFi roam handling.
+- Bound Wi-Fi low-latency release retries and background helper cleanup.
 
 ## v4.5.0
 
 ### Added
-- Day-grouped Activity Log timeline with compact `HH:mm:ss` timestamps, client-side collapsing of consecutive and oscillating auto-mode runs (`xN` badge), and a Verbose toggle.
-- Visual Ping and Bufferbloat latency bars, explicit Applied DNS pills, ISP DoT refusal guidance, and segmented Auto-Tune progress with specific failure reasons.
+- Day-grouped Activity Log with collapsed repeat runs (`xN`) and a Verbose toggle.
+- Latency bars for Ping and Bufferbloat, Applied DNS pills, and ISP DoT refusal hints.
 
 ### Changed
-- Overhauled Liquid Glass vs. Matte visual hierarchy with a deeper Light Glass canvas (`#E4ECF7`), centered optical backdrop balance, platform RenderEffect frost, and opaque-backed ambient shadows.
-- Replaced the unlabeled 5-icon Home mode strip with a single-row Network Mode selector opening a Liquid Glass action sheet with descriptive mode labels.
-- Moved transient notices to a compact bottom floating mini-pill above the navigation dock (`1.8s` normal / `3.5s` error, swipe-down dismiss) and replaced routine saved toasts with inline state transitions and haptics.
-- Streamlined Wi-Fi and Mobile detail sheets into a compact summary strip with collapsible algorithm explanations and locked Donation modal height across tabs.
+- Replace the 5-icon Home mode bar with a single-row mode selector and action sheet.
+- Move floating notices to a compact pill above the bottom dock and replace routine save toasts with inline feedback.
+- Refine Liquid Glass and Matte surface contrast, Light Glass backdrop, and Wi-Fi/Mobile detail sheets.
 
 ### Fixed
-- Fixed Delta Jitter truncation, enabled DNS benchmark A/B comparisons across differing winners, eliminated History scroll jumps with dynamic overlay clearance, sanitized Bufferbloat hostnames, and removed exit text ghosting on dialogs and sheets.
+- Fix Delta Jitter truncation, History scroll jumps, and dialog exit text ghosting.
+- Allow DNS A/B comparisons across different winning resolvers and sanitize Bufferbloat hostnames.
 
 ## v4.4.3
 
-- Unified 0.75dp hairline dividers across Light, Dark, and AMOLED themes with consistent leading-slot insets and subtle hairline framing for app icons.
-- Extended floating bottom dock scroll dissolution (72dp) and 4-stop scrim lead-in (20dp) with boosted dock chrome opacity to eliminate scrolled text bleed-through.
-- Refined top-anchored HUD toast auto-dismiss cadence with explicit close cue for error notices and blocked ghost touches on obstructed TopBar controls.
-- Aligned Apps card Rescan button directly with the primary title row and added concentric 4dp track inset (20dp inner radius) to the Home 5-mode selector.
-- Enforced concentric corner radii on backdrop previews and text fields, synced cold-start window backgrounds, improved narrow/large-font card resilience, and fixed Vietnamese catalog copy parity.
+- Unify hairline dividers across Light, Dark, and AMOLED themes.
+- Increase bottom dock scrim opacity to prevent scrolled text bleed-through.
+- Block ghost touches on TopBar controls when a toast is visible.
+- Align the Apps Rescan button, concentric corners, and cold-start window backgrounds.
+- Fix Vietnamese catalog copy parity and narrow-screen card wrapping.
 
 ## v4.4.2
 
-- Enforced a strict monotonic type scale aligned with Material Design 3 and HyperOS 4 (`14.sp` `SegmentLabel` on segmented tabs and filter chips, `14.sp` `RowTitle`, `12.5.sp` `RowSubtitle`, `40.dp` M3 segmented track) and widened `SettingValueRow` title budgets to prevent cramped wraps.
-- Moved floating notices into a high-legibility Top-HUD pill centered in the TopBar safe band with smooth TopBar fade-yield, swipe-up dismiss, and concise non-truncating `EN`/`VI` toast copy.
-- Unified trailing metadata on `Tools -> Measure` to clean `MetricValue` + chevron (`SuperArrow` pattern), standardized monochrome `palette.secondary` row icons across Diagnostics/Apps/pickers, paired `Diagnostics` report actions horizontally via `PairedActionRow`, and laid out odd full-width detail tiles horizontally (`label` left, `value` right).
+- Standardize typography scale and segmented tab sizing across all screens.
+- Move floating notices to the TopBar safe band with swipe-up dismiss.
+- Unify Measure rows, monochrome Diagnostics icons, and paired report action buttons.
 
 ## v4.4.1
 
-- Home TopBar now displays `Sun Network Manager` and surfaces the live daemon `PID` inline on the status subtitle.
-- Refined the Home Operating Mode bar: removed the redundant Reapply button, aligned title and active-mode badge on a single non-wrapping row, and increased the 5-icon strip to `48.dp` height with `24.dp` icons.
-- Updated 2-column detail and metric grids (`UiMetricTileGrid`, `ToolsScreen`) so odd trailing tiles span full width with zero empty half-row voids.
-- Increased Liquid Glass translucency across Light (`0.64`), Dark (`0.62`), and AMOLED (`0.60`) content cards and inner tonal tiles while preserving `>= 4.5:1` contrast and solid Matte surfaces.
-- Slimmed `GlassToast` into a compact, airy translucent `CLEAR` glass pill (`300.dp` max width, `36.dp` visual height) floating cleanly above the dock.
+- Show `Sun Network Manager` and live daemon PID in the Home top bar.
+- Remove the redundant Reapply button from the Home mode bar.
+- Span odd trailing tiles full-width in 2-column detail and metric grids.
+- Tune Liquid Glass card translucency and slim the floating toast pill.
 
 ## v4.4.0
 
-- Minimalist Liquid Glass UI overhaul: replaced rainbow pastel icon tiles with clean monochrome vector icons across Home, Tools, Diagnostics, and Settings (keeping real launcher icons exclusively on Apps).
-- Unified control geometry via `UiControlTokens` (`34.dp` segments/chips, `40.dp` mode bar, `44.dp` flat-tonal capsule buttons) and moved confirmation dialog actions to a side-by-side 2-column horizontal row.
-- Restored the Home Operating Mode selector to a compact single-row 5-icon strip with the active mode badge inline on the header.
-- Balanced Live Traffic telemetry typography (`15.sp` `MetricHero`), calmed Light mode canvas/backdrops (`#F0F4FA`, removed neon magenta caustic and parallax rings), and anchored floating notices above the bottom dock so they never cover search fields or top segmented tabs.
+- Replace pastel icon tiles with monochrome vector icons across Home, Tools, Diagnostics, and Settings.
+- Standardize button, chip, and confirmation dialog layouts.
+- Calm Light mode backdrops and move floating notices above the bottom dock.
 
 ## v4.3.0
 

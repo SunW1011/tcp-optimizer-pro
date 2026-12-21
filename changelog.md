@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.5.0
+- Overhauled Liquid Glass vs. Matte visual hierarchy with deeper Light Glass atmospheric canvas (#E4ECF7), centered optical backdrop balance, platform RenderEffect frost, and opaque-backed exterior ambient shadows.
+- Replaced the unlabeled 5-icon Home mode strip with a single-row Network Mode selector opening a Liquid Glass action sheet with natural EN/VI mode names and behavior descriptions.
+- Moved transient notifications to a compact bottom floating mini-pill above the navigation dock (1.8s normal / 3.5s error, swipe-down dismiss, zero TopBar obstruction) and replaced routine saved toasts with inline state transitions and haptics.
+- Streamlined Wi-Fi and Mobile detail sheets into a compact summary strip with collapsible algorithm explanations, eliminated exit text ghosting on dialogs/sheets, and locked Donation modal height across tabs.
+- Redesigned Activity Logs into a day-grouped timeline with compact HH:mm:ss timestamps, client-side collapsing of consecutive and oscillating auto-mode runs (xN badge), and a Verbose toggle.
+- Upgraded Network Lab (Measure): fixed Delta Jitter truncation, enabled DNS Race A/B delta comparisons across differing winners, eliminated History scroll jumps with dynamic overlay clearance, sanitized Bufferbloat hostnames, added explicit Applied DNS pills, ISP DoT refusal guidance, segmented Auto-Tune progress with specific failure reasons, and visual Ping/Bufferbloat latency bars.
+
 ## v4.4.3
 
 - Unified 0.75dp hairline dividers across Light, Dark, and AMOLED themes with consistent leading-slot insets and subtle hairline framing for app icons.

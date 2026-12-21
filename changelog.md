@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.5.2
+
+### Backend & Daemon
+- Coalesced locked-idle `screen_off` / `aod` transitions in `DEEP_SLEEP` into a single `AOD_PULSE count=N` debug entry while keeping `0 Hz` idle (`epoll_wait == -1`).
+- Reset foreground app log tracking on sleep entry so wake transitions no longer emit stale `previous=<app> current=unknown` lines.
+- Added bounded `recent_apps` (max 12 MRU non-transient packages, zero heap allocation) and passive `0 Hz` rising-edge `network_insights` counters to `status.json` with zero RPC changes.
+- Fixed hostname-only Private DNS undo in `probe_dot.c` to verify unchanged mode via readback instead of triggering rollback on mode write denial.
+
+### Companion App & UX/UI
+- Completed full English and Vietnamese copy polish across `en.json`, `vi.json`, and `strings.xml` (`852` UI keys, `64` dictionary entries), removing legacy mode labels and robotic phrasing.
+- Added Auto-Tune goal presets (`Balanced`, `Gaming`, `Throughput`), automatic Lab `Before -> After` diff cards, and 1-tap benchmark summary copy for Ping, Bufferbloat, and Auto-Tune.
+- Added 1-tap `Recent apps` rule assignment, per-SSID Auto-Tune save and inline Wi-Fi Detail Sheet profile management with queue topology badge, and Smart Private DNS (`Test & apply fastest` plus per-transport best history).
+- Upgraded Quick Settings tile tap behavior (`Pause / Resume` or `Cycle modes` with pending-state awareness and atomic `Paused -> Auto` resume), Diagnostics `Network health` card, Home actionable health banner, selective preset export/merge-import (with SSID anonymization), and Activity quick filters (`All`, `Mode`, `Network`, `Errors`).
+
 ## v4.5.1
 - Resolved handle-zero driver-managed multi-queue (`mq`) interfaces with uniform verified `fq` leaves cleanly before priming and profile apply, preserving the original user request in config while clearing false `implicit_mq` unsupported errors and re-resolving on `NET_TC` queue changes.
 - Reduced foreground and display churn by expanding transient system overlay filters, generalizing fixed 5-second foreground grace across 2s/5s/15s background schedules, extending display-pulse coalescing to 12 seconds without premature routine flushes, and scoping `guard_backoff` strictly to real external sysctl conflicts.

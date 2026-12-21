@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.5.1
+- Resolved handle-zero driver-managed multi-queue (`mq`) interfaces with uniform verified `fq` leaves cleanly before priming and profile apply, preserving the original user request in config while clearing false `implicit_mq` unsupported errors and re-resolving on `NET_TC` queue changes.
+- Reduced foreground and display churn by expanding transient system overlay filters, generalizing fixed 5-second foreground grace across 2s/5s/15s background schedules, extending display-pulse coalescing to 12 seconds without premature routine flushes, and scoping `guard_backoff` strictly to real external sysctl conflicts.
+- Hardened daemon lifecycle and persistence across all 17 backend audit items: bounded Wi-Fi low-latency release retries, one-shot `CLOCK_BOOTTIME` trial `timerfd` for suspend-accurate rollback, staged atomic Private DNS Undo receipts, generation-tagged VoWiFi/IMS roam invalidation, strict trial record and radio-cache validation, atomic status/scene/log/export writes, deadline-bounded helper reaping, aligned Netlink scratch buffers, and locked boot/companion-install status handoffs.
+- Updated Companion Auto-Tune to narrow live Qdisc trials strictly to the verified leaf qdisc on driver-managed uniform `mq` interfaces while preserving all TCP congestion control candidates and re-evaluating automatically across Wi-Fi/Mobile handovers and `primary_ifindex` changes.
+
 ## v4.5.0
 - Overhauled Liquid Glass vs. Matte visual hierarchy with deeper Light Glass atmospheric canvas (#E4ECF7), centered optical backdrop balance, platform RenderEffect frost, and opaque-backed exterior ambient shadows.
 - Replaced the unlabeled 5-icon Home mode strip with a single-row Network Mode selector opening a Liquid Glass action sheet with natural EN/VI mode names and behavior descriptions.

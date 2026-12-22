@@ -1,20 +1,41 @@
 # Changelog
 
+## v4.5.4
+
+### Added
+- Added explicit validity and provenance indicators for gateway, counters, cellular signal, battery supply, and proxy thermal sensors.
+- Added preflight checks for ARM64, Android 8+, and free storage before module installation.
+- Added inline feedback banners inside the Wi-Fi profile sheet and localized Quick Profile diff summaries.
+
+### Changed
+- Tightened kernel and telemetry reporting so missing, stale, or ambiguous readings stay blank instead of falling back to defaults or guessed units.
+- Unified VPN and 464XLAT route checks across tuning, probes, and trials, including split-default and per-app policy routes.
+- Limited blocking boot queue priming to one second and kept Action taps serialized within a single ten-second deadline.
+- Removed redundant in-window blur passes, enforced zero-motion Reduce Motion idling, and raised Light theme warm-text contrast to WCAG AA.
+
+### Fixed
+- Preserved recovery ownership across corrupt, unreadable, or interrupted journal and Private DNS undo states.
+- Synchronized Companion IPC write buffers across rapid restarts and prevented overlapping Quick Settings tile or config mutations.
+- Prevented unconfirmed removal from clearing recovery state and isolated installer traps from root managers.
+- Fixed Auto-Tune trial cleanup on early cancellation, timeline row touch targets, duplicate queue badges, and floating toast overlap over history controls.
+
 ## v4.5.3
 
-### Backend & Daemon
-- Hardened boot and lifecycle safety: guarded `default_qdisc` priming against concurrent disable/remove races, restored rollback on `flock` infrastructure failure, redirected background `boot-completed.sh` stderr to `/dev/null`, and bounded `action.sh` to a single 10-second `/proc/uptime` deadline returning code `4` while background work finishes.
-- Fixed VoWiFi stale-route recovery, consecutive roam IMS generation invalidation, 1-second thermal/Eco monitoring during active Gaming Wi-Fi low-latency leases, automatic 1-second release retries, and explicit `"registering"` state reporting.
-- Hardened Private DNS transactions (unified VPN guard across provider/system/undo, crash-intermediate pair rollback, mixed-pair undo guard, `EINTR`-safe pipe drain) and bound Auto-Tune/configuration trials to interface index, routing table, and address family with immediate retirement on confirmed mismatch.
-- Fixed passive Wi-Fi roam overcounting, unknown-RSSI signal guard recovery, IPv4-less DNS race `no_route` reporting, unknown battery-status Eco handling, sticky per-sensor thermal unit binding, truncated kernel-node `-EOVERFLOW` detection, stale `implicit_mq` error clearing, and truthful `"stale"` apply state on unknown Wi-Fi identity.
-- Added automated 13-file maintainer lock verification against a tracked SHA-256 manifest, genuine `mksh`/`busybox ash` CI checks in CI, ProGuard inclusion in `source_digest()`, unique `versionCode` checks, `aapt2 dump permissions` verification, and `--force-with-lease` release tag protection.
+### Added
+- Added a Mode picker to the Quick Settings tile and network health counters to diagnostic exports.
+- Added a registration indicator for Wi-Fi calling during network changes.
 
-### Companion App & UX/UI
-- Fixed rollback backup safety : pre-import snapshots now stage to a sibling file and promote atomically to `before-import.json` only after daemon RPC succeeds.
-- Locked Tools tab, Back navigation, and Settings while DNS apply or Auto-Tune is active, moved `Test & apply fastest` writes onto `mutationScope`, and fixed `bestDnsByTransport` to always track the latest valid winner per transport.
-- Fixed Quick Settings tile mode resume from paused state, exposed the `Mode picker` (`QUICK_PICKER`) tile tap action, added re-entrancy locking to Settings apply/Undo and Auto-Tune recovery retry, and synced `VoWifiState.REGISTERING` end-to-end.
-- Hardened selective preset import (strict `WifiProfileRule.parseStrict()`, exact `version == 1`, RFC-8259 duplicate JSON key and case-variant BSSID rejection, share-only anonymized Wi-Fi merge block) and preserved exact Wi-Fi SSID whitespace and `ssid:` MAC-shaped keys in Auto-Tune.
-- Moved App/Wi-Fi profile mutations to `mutationScope`, locked offline/busy Refresh, fixed Vietnamese jitter diff label and `Driver MQ` i18n migration, pruned 8 unused i18n keys (`850` UI / `64` dictionary), added `Network health` to diagnostic exports, and added `AuditV453FeRegressionTest`.
+### Changed
+- Limited the Action button wait to ten seconds. Code 4 means work may still be running.
+- Kept the last successful DNS result separately for Wi-Fi and mobile data.
+- Checked battery temperature and power saving every second while Gaming uses low-latency Wi-Fi.
+
+### Fixed
+- Prevented a paused mode from staying paused after a mode change from Quick Settings.
+- Protected the previous backup when an import fails and rejected duplicate Wi-Fi rules.
+- Preserved spaces in Wi-Fi names and stopped counting the same roam twice.
+- Prevented overlapping DNS changes and stopped tuning trials when the network changed.
+- Improved recovery after interrupted Private DNS changes and module removal during startup.
 
 ## v4.5.2
 
@@ -40,7 +61,7 @@
 ## v4.5.1
 
 ### Changed
-- Resolve driver-managed `mq` interfaces with uniform `fq` leaves cleanly and clear false `implicit_mq` errors.
+- Resolve driver-managed `mq` interfaces with uniform `fq` leaves cleanly and clear false queue warnings.
 - Limit Auto-Tune qdisc trials to the verified leaf on driver-managed `mq` interfaces.
 - Reduce foreground and display churn during transient overlays and brief screen wakes.
 - Scope conflict backoff strictly to real external sysctl overrides.
@@ -158,7 +179,7 @@
 
 ### Added
 
-- Rebuild Companion UX/UI on a 3-layer responsive Design System (ScreenLayoutSpec, AppScreenFrame, UiPrimitives) with 4 breakpoints and 8dp/4dp layout grid
+- Rebuild Companion UX/UI on a 3-layer responsive Design System with 4 breakpoints and 8dp/4dp layout grid
 
 ### Changed
 
@@ -186,7 +207,7 @@
 
 ### Fixed
 
-- Excluded Qualcomm IPA control links (rmnet_ipa*) from test_backend.sh Qdisc inventory checks after live verification on Xiaomi 15 Ultra, aligned Diagnostics scroll tests, and added vertical dividers to connection address columns.
+- Excluded Qualcomm IPA control links (rmnet_ipa*) from diagnostic Qdisc checks after live verification on Xiaomi 15 Ultra, aligned Diagnostics scroll tests, and added vertical dividers to connection address columns.
 
 ## v3.9.1
 

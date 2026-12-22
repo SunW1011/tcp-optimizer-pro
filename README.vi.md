@@ -1,4 +1,4 @@
-[English](readme.md)
+[English](README.md)
 
 # Sun Network Manager
 
@@ -9,7 +9,7 @@ Sun Network Manager là module tinh chỉnh TCP và hàng đợi gói tin cho th
 - **Chế độ hoạt động.** Chuyển đổi giữa `Tự động`, `Chơi game`, `Tốc độ cao`, `Xem video` và `Tiết kiệm pin`. Chế độ `Tốc độ cao` mở rộng hàng đợi gửi TCP cho tác vụ truyền tệp lớn; tùy chọn `Tự động` chạy nền điều chỉnh khi màn hình bật.
 - **Tinh chỉnh TCP, hàng đợi và tuyến mạng.** Thiết lập riêng thuật toán kiểm soát tắc nghẽn (`bbr3`, `bbr`, `cubic`, `westwood`, `reno` tùy kernel hỗ trợ), hàng đợi (`fq`, `fq_codel`, `cake`, `pie`, `fq_pie`) và cửa sổ khởi tạo TCP (`CWND`/`RWND`) cho Wi-Fi và mạng di động. Tùy chọn ghi đè IPv4 TTL tự lưu giá trị gốc lúc khởi động và khôi phục khi tắt.
 - **Quy tắc theo ứng dụng và mạng Wi-Fi.** Gán chế độ riêng cho tối đa 256 ứng dụng (hỗ trợ gán 1 chạm từ mục `Ứng dụng gần đây`) và lưu tối đa 16 hồ sơ theo SSID/BSSID ngay trong trang chi tiết Wi-Fi hoặc từ Auto-Tune.
-- **Cơ chế bảo vệ.** Tự động giảm mức tinh chỉnh hoặc tạm hoãn khi máy nóng (pin, CPU, GPU, Wi-Fi), pin yếu (`5%–50%` khi không cắm sạc), bật điểm phát sóng/chia sẻ mạng, bật VPN hoặc Wi-Fi kép, sóng Wi-Fi/di động yếu, và khi chuyển mạng cuộc gọi VoWiFi. Tùy chọn Wi-Fi độ trễ thấp khi chơi game có nhật ký giải phóng tự động khi thoát game, tắt màn hình, tạm dừng hoặc ngắt kết nối.
+- **Cơ chế bảo vệ.** Tự động giảm mức tinh chỉnh hoặc tạm hoãn khi pin nóng (nhiệt độ CPU, GPU và Wi-Fi chỉ dùng để theo dõi), pin yếu (`5%–50%` khi không cắm sạc), bật điểm phát sóng/chia sẻ mạng, bật VPN hoặc Wi-Fi kép, sóng Wi-Fi/di động yếu, và khi chuyển mạng cuộc gọi VoWiFi. Tùy chọn Wi-Fi độ trễ thấp khi chơi game có nhật ký giải phóng tự động khi thoát game, tắt màn hình, tạm dừng hoặc ngắt kết nối. Khi chế độ này hoạt động, daemon kiểm tra nhiệt độ pin và điều kiện bật Eco mỗi giây.
 - **Phòng đo mạng.** Tích hợp `Ping`, `Bufferbloat` (xếp hạng `A+` đến `D` kèm độ trễ rảnh/có tải và tốc độ HTTP), `Auto-Tune` (3 mục tiêu `Cân bằng`, `Chơi game`, `Tốc độ` kèm tự khôi phục khi hủy hoặc đổi mạng), và `So sánh DNS` (đo thời gian kết nối TCP cổng `853` qua Cloudflare, Google, Quad9, AdGuard, Control D, hỗ trợ áp dụng Private DNS 1 chạm và hoàn tác). Tự động hiển thị so sánh `Trước -> Sau`, sao chép tóm tắt 1 chạm và lưu lịch sử 50 phiên đo cục bộ.
 - **Điều khiển nhanh và sao lưu.** Ô Cài đặt nhanh (`Tạm dừng / Tiếp tục` hoặc `Đổi chế độ`), lối tắt ứng dụng (`So sánh DNS`, `Auto-Tune`, `Chẩn đoán`), và xuất/nhập gộp cấu hình JSON chọn lọc (toàn bộ, chỉ quy tắc ứng dụng, hoặc chỉ hồ sơ Wi-Fi, có tùy chọn ẩn danh SSID và hoàn tác).
 
@@ -30,7 +30,7 @@ Sun Network Manager là module tinh chỉnh TCP và hàng đợi gói tin cho th
 
 1. Tải tệp ZIP của module và đối chiếu mã SHA-256 với `SHA256SUMS` trong cùng bản phát hành.
 2. Cài tệp ZIP trong KernelSU hoặc Magisk rồi khởi động lại. Module tự cài ứng dụng đồng hành sau khi khởi động.
-3. Nhấn nút **Action** của module để thử cài lại hoặc mở ứng dụng đồng hành.
+3. Nhấn nút **Action** của module để thử cài lại hoặc mở ứng dụng đồng hành. Nếu Action trả về mã 4 sau 10 giây, thao tác có thể tiếp tục chạy nền. Mở ứng dụng từ màn hình chính để kiểm tra kết quả.
 
 [Tải bản phát hành mới nhất](https://github.com/SunW1011/tcp-optimizer-pro/releases/latest)
 

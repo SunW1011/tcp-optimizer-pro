@@ -1,5 +1,21 @@
 # Changelog
 
+## v4.5.3
+
+### Backend & Daemon
+- Hardened boot and lifecycle safety: guarded `default_qdisc` priming against concurrent disable/remove races, restored rollback on `flock` infrastructure failure, redirected background `boot-completed.sh` stderr to `/dev/null`, and bounded `action.sh` to a single 10-second `/proc/uptime` deadline returning code `4` while background work finishes.
+- Fixed VoWiFi stale-route recovery, consecutive roam IMS generation invalidation, 1-second thermal/Eco monitoring during active Gaming Wi-Fi low-latency leases, automatic 1-second release retries, and explicit `"registering"` state reporting.
+- Hardened Private DNS transactions (unified VPN guard across provider/system/undo, crash-intermediate pair rollback, mixed-pair undo guard, `EINTR`-safe pipe drain) and bound Auto-Tune/configuration trials to interface index, routing table, and address family with immediate retirement on confirmed mismatch.
+- Fixed passive Wi-Fi roam overcounting, unknown-RSSI signal guard recovery, IPv4-less DNS race `no_route` reporting, unknown battery-status Eco handling, sticky per-sensor thermal unit binding, truncated kernel-node `-EOVERFLOW` detection, stale `implicit_mq` error clearing, and truthful `"stale"` apply state on unknown Wi-Fi identity.
+- Added automated 13-file maintainer lock verification against a tracked SHA-256 manifest, genuine `mksh`/`busybox ash` CI checks in CI, ProGuard inclusion in `source_digest()`, unique `versionCode` checks, `aapt2 dump permissions` verification, and `--force-with-lease` release tag protection.
+
+### Companion App & UX/UI
+- Fixed rollback backup safety : pre-import snapshots now stage to a sibling file and promote atomically to `before-import.json` only after daemon RPC succeeds.
+- Locked Tools tab, Back navigation, and Settings while DNS apply or Auto-Tune is active, moved `Test & apply fastest` writes onto `mutationScope`, and fixed `bestDnsByTransport` to always track the latest valid winner per transport.
+- Fixed Quick Settings tile mode resume from paused state, exposed the `Mode picker` (`QUICK_PICKER`) tile tap action, added re-entrancy locking to Settings apply/Undo and Auto-Tune recovery retry, and synced `VoWifiState.REGISTERING` end-to-end.
+- Hardened selective preset import (strict `WifiProfileRule.parseStrict()`, exact `version == 1`, RFC-8259 duplicate JSON key and case-variant BSSID rejection, share-only anonymized Wi-Fi merge block) and preserved exact Wi-Fi SSID whitespace and `ssid:` MAC-shaped keys in Auto-Tune.
+- Moved App/Wi-Fi profile mutations to `mutationScope`, locked offline/busy Refresh, fixed Vietnamese jitter diff label and `Driver MQ` i18n migration, pruned 8 unused i18n keys (`850` UI / `64` dictionary), added `Network health` to diagnostic exports, and added `AuditV453FeRegressionTest`.
+
 ## v4.5.2
 
 ### Added

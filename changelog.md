@@ -1,5 +1,22 @@
 # Changelog
 
+## v4.5.5
+
+### Added
+- Added automatic package-change cache invalidation and in-memory app list and icon caching for instant Apps tab loading.
+- Added progressive transmit-queue backoff up to 5 minutes with per-streak log deduplication and explicit kernel readback drift reporting.
+
+### Changed
+- Redesigned the Socket Buffer details sheet into a compact Receive and Send summary with on-demand memory and kernel autotuning notes.
+- Shortened Quick Settings tile tap labels and options to fit cleanly on a single line across phone screen widths.
+- Removed the leading `v` prefix from the Settings header version badge.
+- Refined English and Vietnamese interface and glossary wording for technical accuracy and natural phrasing.
+
+### Fixed
+- Eliminated Apps tab reload delays, blank surface flicker on resume, and premature unavailable labels while scanning.
+- Fixed passive screen-off verification so readback drift accurately updates error counts and distinguishes unreadable readings from real drift.
+- Expanded skin thermal sensor detection to recognize standard millidegree Qualcomm and AOSP skin thermal zones while continuing to reject ambiguous aliases.
+
 ## v4.5.4
 
 ### Added

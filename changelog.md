@@ -1,5 +1,20 @@
 # Changelog
 
+## v4.7.0
+
+### Added
+- Six WCAG-verified accent color options (Sapphire, Iris, Teal, Emerald, Amber, Rose) in Appearance settings.
+- Prompt when enabling the debug log over an existing file, letting you choose Overwrite, Append, or Cancel with live file size reporting.
+
+### Changed
+- Elevated Liquid Glass backdrops with deeper multi-layer lighting, specular crests, and active accent integration while keeping static backdrops at 0 Hz idle.
+- Simplified the Theme picker sheet by removing redundant per-option subtitles and refined responsive layouts, scroll preservation, and banner conciseness across screens.
+
+### Fixed
+- Eliminated self-triggered configuration reloads during active trials and hardened debug log rotation, disable draining, and crash recovery.
+- Improved Private DNS rollback consistency, uninstall lifecycle locking, companion fallback verification, and early boot lock release.
+- Hardened screen-state recovery, sleep transitions, thermal/battery manual-mode recovery, and Signal Guard idle behavior during Dual-Wi-Fi or tethering.
+
 ## v4.6.0
 
 ### Changed

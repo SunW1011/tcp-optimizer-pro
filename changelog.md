@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.6.0
+
+### Changed
+- Unified the Measure lab tools (Ping, Bufferbloat, Private DNS, DNS speed, and Auto-Tune) with consistent card padding, status badges, structured idle views, and balanced action layouts across phone widths and large font scales.
+- Upgraded TCP, Qdisc, Mode, and Settings picker sheets into grouped inset cards with clear section headers, higher-contrast selection indicators, and non-truncating scheduler chips.
+- Consolidated Network Health metrics into a single balanced card with an integrated recent-activity footer and responsive vertical fallback.
+- Parallelized static analysis and virtual-machine test jobs, added concurrency queuing and dependency caching to the build pipeline, and tightened lock and clock error handling in module hooks.
+
+### Fixed
+- Fixed Private DNS card header padding, duplicated Automatic status labels, asymmetric DNS speed button wrapping, and fragmented Auto-Tune candidate layouts.
+- Fixed Companion peer lookup to reject incomplete package-list reads and retry transient directory scan errors.
+- Eliminated deferred boot retry timing races and fixed changelog validation tests for releases without an Added section.
+
 ## v4.5.5
 
 ### Added

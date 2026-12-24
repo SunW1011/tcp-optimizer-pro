@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.8.0
+
+### Changed
+- Redesigned the companion app icon and module banner with a cleaner layered glass aesthetic.
+- Reduced redundant storage writes by skipping unchanged configuration and scene updates while preserving durability barriers.
+- Sized large IPC responses accurately to avoid excess memory retention under heavy log reads.
+
+### Fixed
+- Prevented display brightness ramps from triggering unnecessary background Auto samples while the screen stays interactive, and ensured idle wake timers disarm cleanly.
+- Fixed Max Speed recovery after thermal or battery throttling where a system macro could mask the priority check.
+- Separated isolated wireless quality notifications from real link topology changes to avoid redundant handover resets, and resumed deferred profiles once VoWiFi protection ends.
+- Hardened multi-queue qdisc readback, cellular priming deferral, TTL restore validation, non-blocking test cancellation, and bounded log rotation under storage errors.
+- Improved POSIX shell portability and exclusive lock handling across KernelSU Next, Magisk, and minimal BusyBox environments.
+
 ## v4.7.1
 
 ### Changed

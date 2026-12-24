@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.8.1
+
+### Fixed
+- Synchronized the in-app top bar brand icon with the new Glass Stack launcher artwork.
+
 ## v4.8.0
 
 ### Changed

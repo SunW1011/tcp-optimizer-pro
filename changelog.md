@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.7.1
+
+### Changed
+- Show a Live telemetry status while active updates are within 2 seconds instead of displaying a static 0-second age counter.
+- Replaced accent picker palette icons with solid circular color swatches for clearer visual selection across Light, Dark, and AMOLED themes.
+
+### Fixed
+- Kept the Logs header action bar and filter row cleanly inline on 384dp-class screens instead of stacking into four rows.
+- Aligned metric numbers onto a single horizontal baseline in the Network Health card when adjacent labels wrap to two lines.
+- Allowed collapsed activity log summaries to wrap up to two lines so repeated mode transitions do not clip, and prevented abbreviated package names from flashing in the recent apps strip on cold open.
+
 ## v4.7.0
 
 ### Added

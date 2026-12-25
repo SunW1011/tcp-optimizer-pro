@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.9.0
+
+### Changed
+- Kept the Sun Network Manager title consistent in the top bar across the Home, Apps, and Tools tabs.
+- Refined Qdisc picker labels to distinguish driver-managed multi-queue links, policy limits, and queues requiring manual parameters or test emulation.
+- Added read-only detection for multi-queue CAKE trees without modifying kernel-managed roots.
+
+### Fixed
+- Prevented manual Wi-Fi toggles from counting as unexpected Wi-Fi drops and cleared the Home drop warning automatically once Wi-Fi recovers or is turned off.
+- Enforced the multi-queue leaf Qdisc policy on live updates and blocked unparameterized or test-only Qdiscs from trials and live applies while keeping legacy imports readable.
+- Refreshed stale VoWiFi guard state before pending changes without polling, and applied Wi-Fi channel-switch band updates without waiting for a roam.
+- Hardened standalone apply VoWiFi protection and journal validation for Qdisc options and low-latency leases.
+
 ## v4.8.1
 
 ### Fixed

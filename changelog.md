@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.10.0
+
+### Changed
+- Removed interior card divider lines and live throughput chart horizontal gridlines across the Companion app, replacing crisscrossing metric grids with clean rounded inset tiles and consistent spacing while preserving outer glass borders.
+- Upgraded preset import sheets with continuous in-place morphing, grouped Wi-Fi profile queue selectors with incompatibility explanations, subtle directional tab transitions, pointer-driven live throughput sparkline scrubbing, and hold-to-confirm protection before clearing logs.
+- Updated preset import and undo previews to display localized setting names and formatted values such as temperatures, percentages, and toggles.
+
+### Fixed
+- Distinguished clean VoWiFi and protected queue tree holds from apply failures, cleared pending apply indicators and Quick Settings tile locks immediately once changes are acknowledged, and surfaced unconfirmed Wi-Fi low-latency lease releases.
+- Added full diagnostics, log timeline, and dictionary support for protected queue trees, multi-queue CAKE leaves, and new backend stage labels, and aligned Tools tab navigation locks with active network probes alongside inline Cancel actions.
+
 ## v4.9.0
 
 ### Changed

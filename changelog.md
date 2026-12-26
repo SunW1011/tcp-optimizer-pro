@@ -1,5 +1,20 @@
 # Changelog
 
+## v4.11.0
+
+### Changed
+- Made the Glass Backdrop stay completely static at zero idle refresh rate when untouched while preserving smooth scroll parallax motion, and updated backdrop descriptions accordingly.
+- Switched live status freshness tracking in the Companion app to monotonic stream arrival timing with hysteresis so healthy status updates stay steady on screen.
+- Phase-locked daemon status sampling to a steady cadence and removed extra post-rename delays for faster, more predictable status delivery.
+
+### Fixed
+- Fixed a brief single-frame flash where confirmed status text momentarily reverted to a stale warning during normal live updates.
+- Fixed concurrent setting writes occasionally reordering when changed rapidly in succession.
+- Fixed stale network details remaining visible after the Companion app disconnects from the daemon.
+- Fixed overlapping navigation or DNS changes while an Auto-Tune winner is still being applied.
+- Fixed bounded Wi-Fi radio queries, one-shot subscription retry backoff, channel-steering band and PHY label updates, and stale cellular channel refreshes before window tuning.
+- Fixed queue discipline comparison, original low-latency value validation, non-blocking daemon lock handling, and installer timeout fallback behavior.
+
 ## v4.10.0
 
 ### Changed

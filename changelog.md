@@ -1,5 +1,22 @@
 # Changelog
 
+## v4.12.0
+
+### Changed
+- Raised the resting interactive Wi-Fi 6, 6E, and 7 transmit queue floor in Auto mode when no guards are active so short high-speed bursts aggregate smoothly while keeping Gaming, Power Save, cellular, and sleep limits unchanged.
+- Unified live status freshness tracking across Home, Diagnostics, and the Quick Settings tile using suspend-aware monotonic timing and a single boundary timer instead of repeating background timers.
+- Improved narrow-screen layout spacing on compact phones so app mode badges, benchmark history actions, comparison tables, bufferbloat metrics, and the Home connection header stay readable without crowding, and adjusted wide navigation rail spacing.
+- Shortened delayed-update status copy for single-line top bar fit and added subtle toggle haptics on switches.
+
+### Fixed
+- Fixed Auto-Tune reporting an error after successfully saving a first per-network Wi-Fi profile or saving a Wi-Fi default while a specific network rule remains active.
+- Fixed the Quick Settings tile Open app action on newer Android versions by opting into background activity launch for the pending intent.
+- Fixed Diagnostics screens, Home, and Quick Settings tiles falling out of sync when live updates stall, and fixed Diagnostics exports dropping stale states or longer multi-queue parent identifiers.
+- Fixed Settings writes occasionally reordering when leaving and re-entering Settings while an earlier change is still saving.
+- Fixed automatic DNS discovery timing out prematurely under load by aligning nested discovery deadlines across the daemon and Companion app.
+- Fixed debug log directory traversal failing through execute-only parent folders and strengthened local socket peer verification on modern Linux kernels with automatic fallback.
+- Fixed reduced-motion handling in scrollable segment bars and export dialogs, prevented unintended chart haptics during vertical scrolling, enabled live cross-window blur fallback in dialogs, reused parsed log entries across midnight transitions, and aligned profile sheet notices with accessibility reading timeouts.
+
 ## v4.11.0
 
 ### Changed

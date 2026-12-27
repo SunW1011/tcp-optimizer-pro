@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.12.1
+
+### Changed
+- Replaced fixed screen-width breakpoints across Home, Apps, Tools, Diagnostics, and Settings with real content-width measurement so badges, metadata, action pairs, comparison tables, and metric grids stay inline whenever they fit across all device sizes, languages, and font scales.
+- Upgraded tab and section transitions across the companion app to an overlapping cross-dissolve for smoother navigation while keeping instant switching under reduced motion.
+
+### Fixed
+- Eliminated the brief blank backdrop flash when switching between bottom tabs and section segments across AMOLED, Dark, and Light themes.
+- Deduplicated dialog and sheet window blur updates and prevented a one-frame position jump when catching a settling bottom sheet.
+- Reduced unnecessary 2-second UI recompositions on Home, Apps, and Measure screens, eliminated header title shifts while probes are running, and improved sparkline scrub and reduced-motion disclosure smoothness.
+
 ## v4.12.0
 
 ### Changed

@@ -1,5 +1,24 @@
 # Changelog
 
+## v4.13.0
+
+### Added
+- Added depth-aware stacked sheet occlusion so nested modal sheets stay legible while covered parent sheets recede and pause behind-window blur.
+- Added localized TalkBack expanded and collapsed announcements across all expandable disclosure cards in the companion app.
+- Added automated UI behavior coverage for stacked sheets, disclosure controls, and confirmation actions alongside full unit and release lint checks.
+
+### Changed
+- Hardened daemon command receipts, configuration locking, durability verification, and bounded worker timeouts for reliable state transitions under contention.
+- Hardened Private DNS commit, undo, and recovery handling with bounded transaction deadlines and rollback verification.
+- Tightened route, VPN, Wi-Fi station, journal, installer, and battery charging validation so diagnostics report exact observation validity.
+- Tuned tab and section transitions for crisp, ghost-free handovers and switched the throughput sparkline to drag-only scrubbing with truthful haptics.
+- Enforced WCAG AA contrast on action chips and tinted buttons across all theme and surface style combinations, and pre-parsed probe and configuration payloads to reduce UI work.
+
+### Fixed
+- Eliminated bottom-sheet disclosure stutter and clipping by removing outer spring conflicts and smoothly scrolling expanded panels into view.
+- Fixed adaptive action-bar stacking for log-clearing confirmation and paired buttons across narrow screens, long labels, and larger font scales.
+- Eliminated unnecessary app-cache failure noise on cold paths and synced companion diagnostics, thermal, and Private DNS views with all updated backend signals.
+
 ## v4.12.1
 
 ### Changed

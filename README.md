@@ -16,7 +16,7 @@ Sun Network Manager tunes TCP and packet queues on rooted Android devices. The C
 ## Architecture and safety
 
 - The release app requests no Android permissions. Backups and reports use the Android document picker.
-- The app and daemon verify each other over a local connection. The ARM64 native libraries support 16 KiB pages.
+- The app checks that its local peer runs as root. The daemon checks the app’s identity and APK signing certificate. Network measurements use the device’s connection through the daemon. The ARM64 native libraries support 16 KiB pages.
 - **Owner-scoped execution.** Companion runs only under the Android owner user (user 0). Secondary users and work profiles are unsupported.
 - On pause, disable or removal, the daemon tries to restore settings it still owns. External changes, unreadable records or missing kernel access can leave recovery incomplete. Check Diagnostics before retrying.
 
@@ -30,11 +30,19 @@ Sun Network Manager tunes TCP and packet queues on rooted Android devices. The C
 
 1. Download the module ZIP and verify its SHA-256 checksum against `SHA256SUMS` from the same release.
 2. Install the ZIP with your root manager and reboot. The module tries to install Companion during installation and retries after boot if needed.
-3. Tap the module's **Action** button to retry Companion installation or open the app. If Action returns code 4 after 10 seconds, the operation can finish in the background. Open Companion from the launcher to check the result.
+3. Tap the module's **Action** button to retry Companion installation or open the app. Action waits up to about 10 seconds. Code 4 with a pending message means work may still finish. Check Companion before trying again. An owner lookup timeout also returns 4, but sends no launch request. Switch to user 0 and retry.
 
 [Download the latest release](https://github.com/SunW1011/tcp-optimizer-pro/releases/latest)
 
+## Updating and removing the module
+
+- Export your configuration before upgrading. Verify the new ZIP, install it through your root manager and reboot. Compare the app and daemon versions with the release. Action can open an older app after a failed upgrade. Keep the error message and retry from user 0. An in-place downgrade is not guaranteed.
+- Before removal, pause tuning and export a diagnostic report. Remove the module through the manager, save the restore and cleanup messages and codes, then reboot. Network settings can remain partly restored even if the app was removed. Check Android Settings under user 0 for a remaining app and confirm its identity before removing it. Keep recovery data intact.
+- Before changing Private DNS, record the current mode and hostname. Undo requires the original values in the current app session and matching Android settings. After process exit or reboot, use your notes to restore them in Settings.
+
 ## Known limits and idle behavior
+
+- After a slow boot lasting more than 5 minutes, startup may be deferred. Some managers never run the late hook. Action reports a deferred start or a previous installation failure. If the daemon stays disconnected, check that the module is enabled and reboot.
 
 - Routed VPNs, including split and per-app routes, can pause initial window changes and block Private DNS changes. An idle tunnel alone does not trigger this guard. Dual Wi-Fi can also pause initial window tuning.
 - When Android repeatedly overrides TCP Small Queues (TSQ), the daemon backs off for 60 seconds after two automatic repair attempts within 30 seconds.

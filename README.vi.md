@@ -16,7 +16,7 @@ Sun Network Manager tinh chỉnh TCP và hàng đợi gói tin trên thiết b�
 ## Kiến trúc và bảo mật
 
 - Ứng dụng phát hành không yêu cầu quyền Android nào. Bạn chọn nơi lưu bản sao và báo cáo bằng trình chọn tệp của Android.
-- Ứng dụng và daemon xác thực lẫn nhau qua kết nối cục bộ. Thư viện ARM64 hỗ trợ trang bộ nhớ 16 KiB.
+- Ứng dụng kiểm tra xem tiến trình kết nối cục bộ có chạy với quyền root hay không. Daemon kiểm tra danh tính ứng dụng và chứng thư ký APK. Các phép đo dùng kết nối mạng của thiết bị qua daemon. Thư viện ARM64 hỗ trợ trang bộ nhớ 16 KiB.
 - **Phạm vi tài khoản.** Ứng dụng chỉ hoạt động trên tài khoản chủ sở hữu Android (người dùng 0). Không hỗ trợ tài khoản phụ hoặc hồ sơ công việc.
 - Khi bạn tạm dừng, tắt hoặc gỡ module, daemon cố khôi phục các thông số còn do mình quản lý. Nếu công cụ khác đã thay đổi giá trị, nhật ký bị lỗi hoặc kernel từ chối truy cập, quá trình khôi phục có thể chưa hoàn tất. Hãy xem mục Chẩn đoán trước khi thử lại.
 
@@ -30,11 +30,19 @@ Sun Network Manager tinh chỉnh TCP và hàng đợi gói tin trên thiết b�
 
 1. Tải tệp ZIP của module và đối chiếu mã SHA-256 với `SHA256SUMS` trong cùng bản phát hành.
 2. Cài tệp ZIP bằng trình quản lý root rồi khởi động lại. Module thử cài ứng dụng đồng hành ngay lúc cài đặt và thử lại sau khi khởi động nếu cần.
-3. Nhấn nút **Action** của module để thử cài lại hoặc mở ứng dụng đồng hành. Nếu Action trả về mã 4 sau 10 giây, thao tác có thể tiếp tục chạy nền. Mở ứng dụng từ màn hình chính để kiểm tra kết quả.
+3. Nhấn nút **Action** của module để thử cài lại hoặc mở ứng dụng đồng hành. Action chờ tối đa khoảng 10 giây. Nếu mã 4 đi kèm thông báo đang xử lý, tác vụ có thể tiếp tục chạy nền. Hãy kiểm tra ứng dụng trước khi thử lại. Khi hết thời gian xác định chủ sở hữu, Action cũng trả mã 4 nhưng chưa gửi lệnh mở ứng dụng. Hãy chuyển sang người dùng 0 rồi thử lại.
 
 [Tải bản phát hành mới nhất](https://github.com/SunW1011/tcp-optimizer-pro/releases/latest)
 
+## Cập nhật và gỡ module
+
+- Xuất cấu hình trước khi nâng cấp. Kiểm tra tệp ZIP mới, cài qua trình quản lý root rồi khởi động lại. Đối chiếu phiên bản ứng dụng và daemon với bản phát hành. Action có thể mở ứng dụng cũ nếu nâng cấp thất bại. Hãy lưu thông báo lỗi và thử lại bằng tài khoản người dùng 0. Không bảo đảm có thể hạ phiên bản tại chỗ.
+- Trước khi gỡ, hãy tạm dừng tinh chỉnh và xuất báo cáo chẩn đoán. Gỡ module qua trình quản lý, lưu thông báo và mã kết quả khôi phục và dọn dẹp rồi khởi động lại. Dù ứng dụng đã được gỡ, cài đặt mạng có thể mới được khôi phục một phần. Kiểm tra mục Cài đặt của Android ở tài khoản người dùng 0. Nếu ứng dụng vẫn còn, hãy xác minh đúng ứng dụng trước khi gỡ. Giữ nguyên dữ liệu khôi phục.
+- Trước khi đổi Private DNS, ghi lại chế độ và tên máy chủ hiện tại. Tính năng Hoàn tác chỉ dùng được khi phiên ứng dụng còn giữ giá trị cũ và cài đặt Android vẫn khớp. Sau khi tiến trình kết thúc hoặc máy khởi động lại, hãy dùng thông tin đã ghi để khôi phục trong Cài đặt.
+
 ## Giới hạn mạng và chế độ nghỉ
+
+- Nếu máy khởi động chậm quá 5 phút, daemon có thể bị hoãn khởi chạy. Một số trình quản lý không gọi lại module sau đó. Action cho biết nếu daemon đang chờ khởi chạy hoặc lần cài ứng dụng trước thất bại. Nếu vẫn mất kết nối, hãy kiểm tra xem module đã bật chưa rồi khởi động lại.
 
 - VPN có tuyến mạng, kể cả tuyến riêng cho từng ứng dụng hoặc một phần lưu lượng, có thể tạm hoãn chỉnh cửa sổ khởi tạo và chặn thay đổi Private DNS. Chỉ tạo đường hầm mà chưa có tuyến sẽ không kích hoạt cơ chế này. Wi-Fi kép cũng có thể tạm hoãn chỉnh cửa sổ khởi tạo.
 - Khi Android liên tục ghi đè hạn mức TSQ, daemon tạm ngừng điều chỉnh trong 60 giây sau hai lần tự sửa trong vòng 30 giây.

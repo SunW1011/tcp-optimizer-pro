@@ -1,5 +1,16 @@
 # Changelog
 
+## v4.13.1
+
+### Fixed
+- Restored live cellular carrier, radio technology (5G, 5G NSA, and 4G LTE), and RSRP signal reporting on dual-SIM mobile data connections while keeping screen-off idle power unchanged.
+- Fixed stale route recovery during mobile data interface handovers so the background engine clears stale states promptly and continues folding passive always-on display transitions cleanly.
+- Removed the duplicate disconnected label on the Home Wi-Fi tile while keeping tile height and alignment balanced with the Mobile tile.
+
+### Changed
+- Updated the Auto mode status badge to distinguish medium-traffic boosts from video-app streaming so non-video traffic is labeled accurately.
+- Slightly strengthened the floating bottom navigation bar backdrop scrim in Glass style to improve legibility over scrolling cards.
+
 ## v4.13.0
 
 ### Added

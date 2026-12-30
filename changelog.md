@@ -1,5 +1,22 @@
 # Changelog
 
+## v4.13.2
+
+### Fixed
+- Kept mobile signal readings within the active 5G NR, 4G LTE, or fallback sensor range and labeled the active signal source clearly on the Home screen.
+- Separated packet-loss signal guard alerts from weak-signal triggers so active guards never display an unrelated foreground signal reading.
+- Improved Private DNS switching and DNS Speed Test auto-apply so external Settings changes are preserved, redundant switches keep any valid prior Undo target, and partial receipt states never offer a stale Undo action.
+- Fixed automatic DNS discovery when Android reports an empty validated DNS list alongside active DNS servers.
+- Protected config backup import and Undo snapshots from overwriting or losing rollback state if saving fails, and disabled Merge when all incoming entries are skipped by limits.
+- Prevented Live Telemetry from mixing live retransmit values into historical scrubbed samples, showing stale rates when traffic data is unavailable, or drifting while scrubbing new samples.
+- Enforced a consistent 600 ms hold duration on Clear Logs regardless of system animation scale, refreshed day labels across midnight or timezone changes, and stopped background aurora animations while dialogs cover the screen.
+- Fixed mid-scan app list refreshes, manual route snapshots overriding stale-route warnings, and automatic radio refresh throttling across route changes on the same transport.
+
+### Changed
+- Improved Clear Logs hold-button contrast across Light, Dark, and AMOLED themes with a dedicated bottom progress indicator.
+- Added screen reader custom actions and localized sample-offset labels for inspecting Live Telemetry history, plus accessibility-aware notice timeouts in copy dialogs.
+- Updated DoT probe failure messages to report the observed connection failure without assuming ISP non-support, and aligned the Home two-column breakpoint with the navigation rail threshold.
+
 ## v4.13.1
 
 ### Fixed

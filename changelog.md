@@ -1,5 +1,18 @@
 # Changelog
 
+## v4.13.3
+
+### Changed
+- Replaced the cumulative Wi-Fi drop alert on Home with a dismissible 15-minute Wi-Fi instability window that hides automatically on cellular networks and resets on new flaps or restarts.
+- Kept the kernel sysctl reference sheet calm while connected and fresh, showing a relative age only when data is stale or disconnected.
+- Scoped automated build workflows to skip redundant runs and unrelated native jobs on UI-only changes while keeping full verification for releases.
+
+### Fixed
+- Aligned manual refresh and live diagnostics for driver-managed multi-queue schedulers so status badges no longer flicker between matching and unmatched states.
+- Prevented traffic byte totals from resetting to zero or jumping backward between automatic sampling intervals and cleared rolling history on network changes.
+- Improved dual-SIM cellular detection to ignore conflicting subscription states during data switches and fall back to LTE signal strength on LTE-anchored 5G connections.
+- Allowed tapping an active custom IP TTL pill to reopen the editor, cleared outdated DNS over TLS notices after switching providers, locked the open mode sheet when offline or busy, and surfaced unconfirmed save notices across app rules and quick profiles.
+
 ## v4.13.2
 
 ### Fixed

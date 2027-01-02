@@ -44,6 +44,8 @@ Sun Network Manager tinh chỉnh TCP và hàng đợi gói tin trên thiết b�
 
 - Nếu máy khởi động chậm quá 5 phút, daemon có thể bị hoãn khởi chạy. Một số trình quản lý không gọi lại module sau đó. Action cho biết nếu daemon đang chờ khởi chạy hoặc lần cài ứng dụng trước thất bại. Nếu vẫn mất kết nối, hãy kiểm tra xem module đã bật chưa rồi khởi động lại.
 
+- Trên máy dùng nhiều SIM hoặc eSIM, thông tin mạng di động dựa trên kết nối dữ liệu. Khi chuyển vùng, máy có thể hiện tên nhà mạng đang phục vụ. Thông tin có thể tạm ẩn khi chuyển SIM hoặc khi Android trả về dữ liệu mâu thuẫn. Với 5G NSA, máy có thể hiện RSRP của LTE nếu thiếu số đo NR. Nhãn 5G không đủ để xác nhận mạng 5G độc lập.
+- Cảnh báo Wi-Fi chỉ xuất hiện khi có ít nhất ba lần mất kết nối rồi kết nối lại trên cùng giao diện Wi-Fi trong vòng 15 phút. Cảnh báo ẩn khi dùng mạng di động. Mục Chẩn đoán có bộ đếm tích lũy riêng.
 - VPN có tuyến mạng, kể cả tuyến riêng cho từng ứng dụng hoặc một phần lưu lượng, có thể tạm hoãn chỉnh cửa sổ khởi tạo và chặn thay đổi Private DNS. Chỉ tạo đường hầm mà chưa có tuyến sẽ không kích hoạt cơ chế này. Wi-Fi kép cũng có thể tạm hoãn chỉnh cửa sổ khởi tạo.
 - Khi Android liên tục ghi đè hạn mức TSQ, daemon tạm ngừng điều chỉnh trong 60 giây sau hai lần tự sửa trong vòng 30 giây.
 - **MQ do trình điều khiển quản lý.** Trên các kernel mà trình điều khiển mạng quản lý gốc đa hàng đợi (`mq`), daemon giữ nguyên gốc `mq` và chỉ thử nghiệm trên các hàng đợi nhánh đã xác minh. Hàng đợi hiển thị có thể khác với hàng đợi bạn chọn.

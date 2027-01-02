@@ -1,5 +1,20 @@
 # Changelog
 
+## v4.13.4
+
+### Changed
+- Refined translucent chips and status banners to maintain strong text and icon contrast while preserving frosted glass clarity across light, dark, and pure black themes.
+- Improved adaptive setting rows, backdrop subtitles, and history selection prompts so longer Vietnamese labels stay readable without clipping on narrow screens at larger font sizes.
+- Scoped automated checks further for skill and unit test updates and reused the verified companion package to avoid duplicate build uploads.
+- Aligned project documentation and skill guidance with current cellular detection, tunnel classification, and instability window behavior.
+
+### Fixed
+- Hardened dual-SIM and embedded SIM cellular detection across up to 32 records to stop cross-slot signal leaks, clean up roaming operator names, reject malformed readings, and preserve older radio labels.
+- Fixed tunnel detection so explicit VPN links are never misclassified as carrier translation interfaces, prevented malformed byte counters from reporting as valid, and added a safe copy fallback for recovering damaged configuration files when hard links are blocked.
+- Kept cellular carrier, radio type, and signal strength synchronized so standby Wi-Fi and VPN states never mix missing labels with live signal readings, and added live language and theme updates for the Quick Settings tile.
+- Prevented open dialogs and sheets from losing state during configuration or language changes, moved backup review translation off the main thread, and kept mixed screen-off and always-on pulse logs accurately labeled without duplicate counts.
+- Simplified Quick Settings picker text during status checks, synchronized top-bar cancellation for loaded latency tests, and tightened lock checker option validation and Vietnamese unit spacing.
+
 ## v4.13.3
 
 ### Changed

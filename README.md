@@ -44,6 +44,8 @@ Sun Network Manager tunes TCP and packet queues on rooted Android devices. The C
 
 - After a slow boot lasting more than 5 minutes, startup may be deferred. Some managers never run the late hook. Action reports a deferred start or a previous installation failure. If the daemon stays disconnected, check that the module is enabled and reboot.
 
+- With multiple SIMs or eSIMs, mobile details follow the data connection. The operator shown while roaming may be the visited network. Details may disappear during a switch or when Android gives conflicting information. On 5G NSA, the signal may show LTE RSRP when an NR measurement is unavailable. A 5G label alone does not confirm standalone service.
+- The Wi-Fi alert requires at least three losses followed by a return to the same Wi-Fi interface within a 15-minute window. It stays hidden on mobile data. Diagnostics keeps a separate cumulative count.
 - Routed VPNs, including split and per-app routes, can pause initial window changes and block Private DNS changes. An idle tunnel alone does not trigger this guard. Dual Wi-Fi can also pause initial window tuning.
 - When Android repeatedly overrides TCP Small Queues (TSQ), the daemon backs off for 60 seconds after two automatic repair attempts within 30 seconds.
 - **Driver-managed MQ.** On kernels where the Wi-Fi or cellular driver owns the root multiqueue (`mq`) handle, the daemon keeps the root handle in place and narrows live trials to verified leaf qdiscs. Displayed queues may differ from a requested non-`mq` qdisc.
